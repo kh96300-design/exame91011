@@ -15,12 +15,25 @@
             color: #0f172a;
         }
         .today-highlight {
-            background: linear-gradient(90deg, rgba(16, 185, 129, 0.14) 0%, rgba(14, 165, 233, 0.14) 100%);
-            box-shadow: inset 5px 0 0 #059669;
+            background: linear-gradient(90deg, rgba(16, 185, 129, 0.20) 0%, rgba(14, 165, 233, 0.16) 50%, rgba(16, 185, 129, 0.12) 100%);
+            box-shadow: inset 7px 0 0 #059669, inset 0 2px 0 rgba(5, 150, 105, 0.35), inset 0 -2px 0 rgba(5, 150, 105, 0.35);
+            position: relative;
+            z-index: 2;
+        }
+        .other-day-row {
+            opacity: 0.62;
+            filter: saturate(0.65);
+            transition: opacity 0.2s ease, filter 0.2s ease, background-color 0.2s ease;
+        }
+        .other-day-row:hover {
+            opacity: 0.96;
+            filter: saturate(1);
         }
         .selected-highlight {
             outline: 2px dashed #4f46e5;
             outline-offset: -2px;
+            opacity: 0.95;
+            filter: saturate(1);
         }
         @page {
             size: landscape;
@@ -311,34 +324,48 @@
 
             let selectedKey = resolveKey(getTodayKey());
 
-            function renderCell(rowKey, list) {
+            function renderCell(rowKey, list, isToday) {
                 if (!list || !list.length) {
                     return '<span class="text-slate-400 font-bold">—</span>';
                 }
+                const titleCls = isToday
+                    ? 'font-black text-lg sm:text-2xl text-[#0f2f54]'
+                    : 'font-bold text-xs sm:text-sm text-slate-700';
+                const timeCls = isToday
+                    ? 'text-sm sm:text-base text-slate-800 font-extrabold tabular-nums'
+                    : 'text-[11px] sm:text-xs text-slate-500 font-semibold tabular-nums';
+                const exitCls = isToday
+                    ? 'text-sm sm:text-[15px] text-amber-800 font-black mt-1'
+                    : 'text-[11px] text-amber-700/80 font-bold mt-0.5';
+                const badgeCls = isToday
+                    ? 'px-3 py-1 rounded-full border text-xs sm:text-sm font-black shrink-0'
+                    : 'px-2 py-0.5 rounded-full border text-[10px] sm:text-[11px] font-bold shrink-0';
+                const dotCls = isToday ? 'w-3.5 h-3.5 mt-2' : 'w-2 h-2 mt-1.5';
+
                 return list.map(sub => {
                     const st = getExamStatus(rowKey, sub.start, sub.end);
                     const exitLabel = getExitTimeLabel(sub.start, sub.end);
                     const endClass = st.canExit ? 'line-through decoration-amber-600 decoration-2 text-amber-800' : '';
                     const progress = st.pct !== null
-                        ? `<div class="w-full h-1.5 rounded-full bg-slate-200 overflow-hidden mt-1.5"><div class="h-full ${st.canExit ? 'bg-amber-500' : 'bg-emerald-600'} rounded-full" style="width:${st.pct}%"></div></div>`
+                        ? `<div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden mt-2"><div class="h-full ${st.canExit ? 'bg-amber-500' : 'bg-emerald-600'} rounded-full" style="width:${st.pct}%"></div></div>`
                         : '';
                     return `
-                        <div class="flex items-start justify-between gap-2.5 leading-relaxed">
-                            <div class="flex items-start gap-2.5 min-w-0">
-                                <span class="w-3 h-3 rounded-full ${CAT_COLORS[sub.cat] || 'bg-slate-400'} mt-2 shrink-0"></span>
+                        <div class="flex items-start justify-between gap-2 leading-snug">
+                            <div class="flex items-start gap-2 min-w-0">
+                                <span class="${dotCls} rounded-full ${CAT_COLORS[sub.cat] || 'bg-slate-400'} shrink-0"></span>
                                 <div class="min-w-0">
-                                    <div class="font-extrabold text-base sm:text-lg text-slate-900">${sub.name}</div>
-                                    <div class="text-xs sm:text-sm text-slate-600 font-bold tabular-nums">
+                                    <div class="${titleCls}">${sub.name}</div>
+                                    <div class="${timeCls}">
                                         ${sub.start} - <span class="${endClass}">${sub.end}</span> (${sub.dur})
                                     </div>
-                                    ${exitLabel ? `<div class="text-xs sm:text-[13px] text-amber-700 font-extrabold mt-0.5">خروج مسموح بعد 75% من الوقت: ${exitLabel}</div>` : ''}
+                                    ${exitLabel ? `<div class="${exitCls}">خروج مسموح بعد 75% من الوقت: ${exitLabel}</div>` : ''}
                                     ${progress}
                                 </div>
                             </div>
-                            <span class="px-2.5 py-1 rounded-full border text-xs font-extrabold shrink-0 ${st.cls}">${st.label}</span>
+                            <span class="${badgeCls} ${st.cls}">${st.label}</span>
                         </div>
                     `;
-                }).join('<hr class="my-2.5 border-slate-100">');
+                }).join(`<hr class="${isToday ? 'my-3 border-emerald-200/80' : 'my-1.5 border-slate-100'}">`);
             }
 
             function renderTable() {
@@ -361,8 +388,8 @@
 
                     if (row.type === 'weekend') {
                         return `
-                            <tr data-key="${row.key}" class="bg-amber-50/90 hover:bg-amber-100/80 cursor-pointer transition ${isToday ? 'today-highlight' : ''} ${isSelected ? 'selected-highlight' : ''}">
-                                <td colspan="4" class="py-4 px-4 text-center text-base sm:text-lg font-black text-amber-900">
+                            <tr data-key="${row.key}" class="bg-amber-50/90 hover:bg-amber-100/80 cursor-pointer transition ${isToday ? 'today-highlight' : 'other-day-row'} ${isSelected ? 'selected-highlight' : ''}">
+                                <td colspan="4" class="${isToday ? 'py-5 px-4 text-lg sm:text-xl' : 'py-2.5 px-3 text-xs sm:text-sm'} text-center font-black text-amber-900">
                                     ${row.label}
                                     ${isToday ? '<span class="mr-2 px-3 py-0.5 rounded-full bg-emerald-600 text-white text-xs sm:text-sm">اليوم</span>' : ''}
                                 </td>
@@ -370,16 +397,20 @@
                         `;
                     }
 
+                    const padCls = isToday ? 'py-6 px-4' : 'py-2 px-3';
+                    const dayTextCls = isToday ? 'text-xl sm:text-2xl font-black text-[#0f2f54]' : 'text-xs sm:text-sm font-bold text-slate-700';
+                    const dateTextCls = isToday ? 'text-sm sm:text-base text-slate-700 font-extrabold' : 'text-[11px] sm:text-xs text-slate-500 font-semibold';
+
                     return `
-                        <tr data-key="${row.key}" class="hover:bg-sky-50/60 cursor-pointer transition ${isToday ? 'today-highlight' : ''} ${isSelected ? 'selected-highlight' : ''}">
-                            <td class="py-4 px-4 border-l border-slate-200 align-top font-extrabold text-slate-900 whitespace-nowrap">
-                                <div class="text-base sm:text-lg font-black">${row.day}</div>
-                                <div class="text-xs sm:text-sm text-slate-600 font-bold tabular-nums">${row.date}</div>
-                                ${isToday ? '<span class="inline-block mt-1.5 px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-xs font-black">اليوم</span>' : ''}
+                        <tr data-key="${row.key}" class="hover:bg-sky-50/60 cursor-pointer transition ${isToday ? 'today-highlight' : 'other-day-row'} ${isSelected ? 'selected-highlight' : ''}">
+                            <td class="${padCls} border-l border-slate-200 align-top font-extrabold text-slate-900 whitespace-nowrap">
+                                <div class="${dayTextCls}">${row.day}</div>
+                                <div class="${dateTextCls} tabular-nums">${row.date}</div>
+                                ${isToday ? '<span class="inline-block mt-2 px-3 py-1 rounded-full bg-emerald-600 text-white text-xs sm:text-sm font-black shadow-sm">اليوم</span>' : ''}
                             </td>
-                            <td class="py-4 px-4 border-l border-slate-200 align-top">${renderCell(row.key, row.grade9)}</td>
-                            <td class="py-4 px-4 border-l border-slate-200 align-top">${renderCell(row.key, row.grade10)}</td>
-                            <td class="py-4 px-4 align-top">${renderCell(row.key, row.grade11)}</td>
+                            <td class="${padCls} border-l border-slate-200 align-top">${renderCell(row.key, row.grade9, isToday)}</td>
+                            <td class="${padCls} border-l border-slate-200 align-top">${renderCell(row.key, row.grade10, isToday)}</td>
+                            <td class="${padCls} align-top">${renderCell(row.key, row.grade11, isToday)}</td>
                         </tr>
                     `;
                 }).join('');
@@ -402,4 +433,3 @@
     </script>
 </body>
 </html>
-
