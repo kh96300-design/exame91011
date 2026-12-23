@@ -15,25 +15,41 @@
             color: #0f172a;
         }
         .today-highlight {
-            background: linear-gradient(90deg, rgba(16, 185, 129, 0.22) 0%, rgba(14, 165, 233, 0.16) 50%, rgba(16, 185, 129, 0.14) 100%);
-            box-shadow: inset 8px 0 0 #059669, inset 0 2px 0 rgba(5, 150, 105, 0.45), inset 0 -2px 0 rgba(5, 150, 105, 0.45);
+            background: linear-gradient(90deg, rgba(16, 185, 129, 0.18) 0%, rgba(14, 165, 233, 0.12) 50%, rgba(16, 185, 129, 0.10) 100%);
+            box-shadow: inset 5px 0 0 #059669;
             position: relative;
             z-index: 2;
         }
         .other-day-row {
-            opacity: 0.58;
-            filter: saturate(0.6);
-            transition: opacity 0.2s ease, filter 0.2s ease, background-color 0.2s ease;
+            opacity: 0.78;
+            filter: saturate(0.78);
+            transition: opacity 0.2s ease, filter 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
         }
         .other-day-row:hover {
             opacity: 0.96;
             filter: saturate(1);
         }
         .selected-highlight {
-            outline: 2px dashed #4f46e5;
-            outline-offset: -2px;
-            opacity: 0.95;
+            background: linear-gradient(90deg, rgba(79, 70, 229, 0.13), rgba(14, 165, 233, 0.10), rgba(79, 70, 229, 0.08));
+            box-shadow: inset 6px 0 0 #4f46e5, 0 5px 16px rgba(30, 64, 175, 0.13);
+            outline: 1px solid rgba(79, 70, 229, 0.42);
+            outline-offset: -1px;
+            opacity: 1;
             filter: saturate(1);
+            position: relative;
+            z-index: 3;
+        }
+        .compact-exam {
+            padding-block: 0.18rem;
+        }
+        .selected-exam {
+            padding-block: 0.38rem;
+        }
+        tbody tr:not(.selected-highlight) td {
+            border-color: rgba(203, 213, 225, 0.72);
+        }
+        tbody tr.selected-highlight td {
+            border-color: rgba(129, 140, 248, 0.55);
         }
         @page {
             size: landscape;
@@ -91,7 +107,7 @@
 
             <!-- الجدول -->
             <div class="flex-1 overflow-auto min-h-0">
-                <table class="w-full h-full text-right border-collapse min-w-[920px]">
+                    <table class="w-full text-right border-separate border-spacing-0 min-w-[920px]">
                     <thead>
                         <tr class="text-white text-sm sm:text-base">
                             <th class="py-2 px-3 font-black bg-[#0f2f54] border-l border-white/15 w-[15%]">اليوم والتاريخ</th>
@@ -370,21 +386,29 @@
                 const selectedBadge = document.getElementById('selected-day-badge');
                 if (!tbody) return;
 
-                const todayKey = resolveKey(getTodayKey());
-                const activeRow = SCHEDULE.find(r => r.key === selectedKey) || SCHEDULE[0];
+                const todayKey = getTodayKey();
+                const visibleSchedule = SCHEDULE.filter(row => row.key >= todayKey);
+
+                // عند انتقال التاريخ، انقل التحديد تلقائيًا إلى أول يوم ظاهر.
+                if (!visibleSchedule.some(row => row.key === selectedKey)) {
+                    selectedKey = visibleSchedule[0]?.key || todayKey;
+                }
+                const activeRow = visibleSchedule.find(r => r.key === selectedKey) || visibleSchedule[0] || SCHEDULE[0];
 
                 if (titleEl) titleEl.textContent = `${activeRow.day} — ${activeRow.date}`;
                 if (todayBadge) todayBadge.classList.toggle('hidden', activeRow.key !== todayKey);
                 if (selectedBadge) selectedBadge.classList.toggle('hidden', activeRow.key === todayKey);
 
-                tbody.innerHTML = SCHEDULE.map(row => {
-                    const isToday = row.key === todayKey;
+                tbody.innerHTML = visibleSchedule.map(row => {
+                    const isToday = row.key === todayKey || (todayKey === '2026-12-26' && row.key === '2026-12-25');
                     const isSelected = row.key === selectedKey && !isToday;
+
+                    const isActive = row.key === selectedKey;
 
                     if (row.type === 'weekend') {
                         return `
-                            <tr data-key="${row.key}" class="bg-amber-50/90 hover:bg-amber-100/80 cursor-pointer transition ${isToday ? 'today-highlight' : 'other-day-row'} ${isSelected ? 'selected-highlight' : ''}">
-                                <td colspan="4" class="${isToday ? 'py-2.5 px-3 text-base sm:text-lg' : 'py-1 px-2 text-[11px] sm:text-xs'} text-center font-black text-amber-900">
+                            <tr data-key="${row.key}" class="bg-amber-50/90 hover:bg-amber-100/80 cursor-pointer transition ${isToday ? 'today-highlight' : 'other-day-row'} ${isActive && !isToday ? 'selected-highlight' : ''}">
+                                <td colspan="4" class="${isActive ? 'selected-exam px-3 text-base sm:text-lg' : 'compact-exam px-2 text-[11px] sm:text-xs'} text-center font-black text-amber-900">
                                     ${row.label}
                                     ${isToday ? '<span class="mr-2 px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[11px] sm:text-xs">اليوم</span>' : ''}
                                 </td>
@@ -392,20 +416,22 @@
                         `;
                     }
 
-                    const padCls = isToday ? 'py-3 px-3' : 'py-1 px-2';
-                    const dayTextCls = isToday ? 'text-lg sm:text-xl font-black text-[#0f2f54]' : 'text-[11px] sm:text-xs font-bold text-slate-700';
-                    const dateTextCls = isToday ? 'text-xs sm:text-sm text-slate-700 font-extrabold' : 'text-[10px] sm:text-[11px] text-slate-500 font-semibold';
+                    const padCls = isActive ? 'selected-exam px-3' : 'compact-exam px-2';
+                    const cellTodayCls = isActive ? 'font-black' : 'font-bold';
+                    const dayTextCls = isActive ? 'text-lg sm:text-xl font-black text-[#0f2f54]' : 'text-[11px] sm:text-xs font-bold text-slate-700';
+                    const dateTextCls = isActive ? 'text-xs sm:text-sm text-slate-700 font-extrabold' : 'text-[10px] sm:text-[11px] text-slate-500 font-semibold';
+                    const activeCellFlag = isActive;
 
                     return `
                         <tr data-key="${row.key}" class="hover:bg-sky-50/60 cursor-pointer transition ${isToday ? 'today-highlight' : 'other-day-row'} ${isSelected ? 'selected-highlight' : ''}">
-                            <td class="${padCls} border-l border-slate-200 align-middle font-extrabold text-slate-900 whitespace-nowrap">
+                            <td class="${padCls} border-l border-slate-200 align-middle ${cellTodayCls} text-slate-900 whitespace-nowrap">
                                 <div class="${dayTextCls}">${row.day}</div>
                                 <div class="${dateTextCls} tabular-nums">${row.date}</div>
                                 ${isToday ? '<span class="inline-block mt-1 px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[11px] font-black shadow-sm">اليوم</span>' : ''}
                             </td>
-                            <td class="${padCls} border-l border-slate-200 align-middle">${renderCell(row.key, row.grade9, isToday)}</td>
-                            <td class="${padCls} border-l border-slate-200 align-middle">${renderCell(row.key, row.grade10, isToday)}</td>
-                            <td class="${padCls} align-middle">${renderCell(row.key, row.grade11, isToday)}</td>
+                            <td class="${padCls} border-l border-slate-200 align-middle">${renderCell(row.key, row.grade9, activeCellFlag)}</td>
+                            <td class="${padCls} border-l border-slate-200 align-middle">${renderCell(row.key, row.grade10, activeCellFlag)}</td>
+                            <td class="${padCls} align-middle">${renderCell(row.key, row.grade11, activeCellFlag)}</td>
                         </tr>
                     `;
                 }).join('');
