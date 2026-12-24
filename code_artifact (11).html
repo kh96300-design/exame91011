@@ -3,701 +3,544 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>اختبار اليوم | الجدول الموحد للامتحانات 2026/2027</title>
-    <!-- تحميل Tailwind CSS -->
+    <title>الجدول الموحد لامتحانات الصفوف التاسع والعاشر والحادي عشر والثاني عشر</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- تحميل خط Tajawal من Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-    
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        tajawal: ['Tajawal', 'sans-serif'],
-                    },
-                    colors: {
-                        navy: {
-                            800: '#1e3a5f',
-                            900: '#102542',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         body {
-            font-family: 'Tajawal', sans-serif;
-            background-color: #f4f7fb;
-            background-image: radial-gradient(#dbeafe 1px, transparent 1px);
-            background-size: 24px 24px;
+            font-family: 'Cairo', system-ui, sans-serif;
+            background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 45%, #eef2ff 100%);
+            color: #0f172a;
         }
-        
-        /* تأثير حركي ناعم عند تبديل البطاقات */
-        .fade-in {
-            animation: fadeIn 0.35s ease-out forwards;
+        .today-highlight {
+            background: linear-gradient(90deg, rgba(16, 185, 129, 0.18) 0%, rgba(14, 165, 233, 0.12) 50%, rgba(16, 185, 129, 0.10) 100%);
+            box-shadow: inset 5px 0 0 #059669;
+            position: relative;
+            z-index: 2;
         }
-        
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(10px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+        .other-day-row {
+            opacity: 0.78;
+            filter: saturate(0.78);
+            transition: opacity 0.2s ease, filter 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
         }
-
-        /* إخفاء شريط التمرير مع بقاء خاصية التمرير في الجوال */
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
+        .other-day-row:hover {
+            opacity: 0.96;
+            filter: saturate(1);
         }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
+        .selected-highlight {
+            background: linear-gradient(90deg, rgba(79, 70, 229, 0.13), rgba(14, 165, 233, 0.10), rgba(79, 70, 229, 0.08));
+            box-shadow: inset 6px 0 0 #4f46e5, 0 5px 16px rgba(30, 64, 175, 0.13);
+            outline: 1px solid rgba(79, 70, 229, 0.42);
+            outline-offset: -1px;
+            opacity: 1;
+            filter: saturate(1);
+            position: relative;
+            z-index: 3;
+        }
+        .compact-exam {
+            padding-block: 0.18rem;
+        }
+        .selected-exam {
+            padding-block: 0.38rem;
+        }
+        tbody tr:not(.selected-highlight) td {
+            border-color: rgba(203, 213, 225, 0.72);
+        }
+        tbody tr.selected-highlight td {
+            border-color: rgba(129, 140, 248, 0.55);
+        }
+        @keyframes blink-colon {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.25; }
+        }
+        .colon-blink {
+            animation: blink-colon 1s infinite ease-in-out;
+        }
+        .clock-card {
+            background: linear-gradient(135deg, #0f2f54 0%, #0284c7 52%, #059669 100%);
+            box-shadow: 0 8px 20px -6px rgba(2, 132, 199, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+        }
+        @page {
+            size: landscape;
+            margin: 5mm;
         }
     </style>
 </head>
-<body class="text-slate-800 min-h-screen flex flex-col">
+<body class="h-screen overflow-hidden flex flex-col">
 
-    <!-- الشريط العلوي (Header) -->
-    <header class="bg-gradient-to-l from-navy-900 via-navy-800 to-sky-900 text-white shadow-lg sticky top-0 z-30">
-        <div class="max-w-6xl mx-auto px-4 py-4">
-            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-                <!-- العنوان والشعار -->
-                <div class="flex items-center gap-3">
-                    <div class="w-12 h-12 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center shrink-0">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 text-sky-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                        </svg>
-                    </div>
-                    <div>
-                        <h1 class="text-xl md:text-2xl font-extrabold tracking-tight leading-tight">
-                            اختبار اليوم
-                        </h1>
-                        <p class="text-xs md:text-sm text-sky-200 font-medium">
-                            الجدول الموحد للصفوف (9 - 10 - 11) | الفصل الأول 2026 / 2027 م
-                        </p>
-                    </div>
+    <!-- الترويسة الرسمية المدمجة لتناسب صفحة واحدة -->
+    <header class="bg-white border-b border-slate-200 shadow-sm shrink-0">
+        <div class="w-full px-4 sm:px-6 py-2 flex flex-wrap sm:flex-nowrap items-center justify-between gap-3">
+            <!-- شعار مدرسة الشيخ جاعد بن خميس الخروصي (9-12) -->
+            <div class="inline-flex items-center justify-center shrink-0">
+                <svg viewBox="0 0 360 225" class="w-36 sm:w-44 h-auto" role="img" aria-label="شعار مدرسة الشيخ جاعد بن خميس الخروصي (9-12)">
+                    <path d="M8 148 C34 86, 86 42, 152 8 L152 46 C96 74, 48 108, 8 148 Z" fill="#006d91" />
+                    <path d="M10 170 C54 102, 134 52, 240 24 L240 62 C148 80, 68 118, 10 170 Z" fill="#006d91" />
+                    <path d="M18 192 C76 118, 178 76, 350 62 L286 196 L281 196 L320 96 C192 108, 96 138, 22 192 Z" fill="#006d91" />
+                    <text x="160" y="205" text-anchor="middle" fill="#006d91" font-family="Cairo, sans-serif" font-size="18.5" font-weight="800">
+                        مدرسة الشيخ جاعد بن خميس الخروصي ( 9-12 )
+                    </text>
+                    <text x="160" y="220" text-anchor="middle" fill="#006d91" font-family="Arial, sans-serif" font-size="10.8" font-weight="700">
+                        Sheikh Jaad bin Khamis Al-Kharousi School ( 9–12)
+                    </text>
+                </svg>
+            </div>
+
+            <div class="flex-1 text-center min-w-[240px]">
+                <h1 class="text-lg sm:text-2xl font-black text-[#0f2f54] leading-tight">
+                    الجدول الموحد لامتحانات الصفوف التاسع والعاشر والحادي عشر والثاني عشر
+                </h1>
+                <p class="text-xs sm:text-sm font-bold text-slate-600">
+                    الفصل الدراسي الأول - الدور الأول | العام الدراسي 2026 / 2027 م
+                </p>
+            </div>
+
+            <!-- الساعة الرقمية المبهجة -->
+            <div class="clock-card rounded-2xl px-4 py-2 text-white shrink-0 flex flex-col items-center justify-center min-w-[170px] sm:min-w-[195px] border border-white/25 mx-auto sm:mx-0">
+                <div class="flex items-center gap-1.5 text-[10px] sm:text-[11px] font-bold text-sky-100/95 leading-none mb-1">
+                    <span class="w-2 h-2 rounded-full bg-emerald-300 animate-pulse shadow-[0_0_8px_#6ee7b7]"></span>
+                    <span id="clock-greeting">صباحكم توفيق ونجاح</span>
                 </div>
-
-                <!-- الساعة والتاريخ الحي -->
-                <div class="flex items-center gap-3 bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl px-4 py-2 self-start md:self-auto">
-                    <div class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></div>
-                    <div class="text-right">
-                        <div id="live-clock" class="text-lg font-extrabold tracking-wider leading-none" dir="ltr">00:00:00</div>
-                        <div id="live-date-label" class="text-xs text-sky-200 mt-1">جاري تحميل التاريخ...</div>
-                    </div>
+                <div class="flex items-baseline gap-1 font-black tracking-wider tabular-nums leading-none" dir="ltr">
+                    <span id="clock-hours" class="text-2xl sm:text-3xl drop-shadow">00</span>
+                    <span class="text-xl sm:text-2xl text-amber-300 colon-blink">:</span>
+                    <span id="clock-minutes" class="text-2xl sm:text-3xl drop-shadow">00</span>
+                    <span class="text-xl sm:text-2xl text-amber-300 colon-blink">:</span>
+                    <span id="clock-seconds" class="text-lg sm:text-xl text-emerald-200 drop-shadow">00</span>
+                    <span id="clock-period" class="text-[11px] sm:text-xs font-extrabold bg-white/20 backdrop-blur-sm px-1.5 py-0.5 rounded-md mr-1 text-amber-200">ص</span>
+                </div>
+                <div id="clock-date" class="text-[10px] sm:text-[11px] font-bold text-sky-50/90 mt-1 leading-none">
+                    —
                 </div>
             </div>
         </div>
     </header>
 
-    <!-- المحتوى الرئيسي -->
-    <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 md:py-8 space-y-6">
-
-        <!-- لوحة التحكم والتنقل بين الأيام -->
-        <section class="bg-white rounded-3xl shadow-sm border border-slate-200/80 p-4 md:p-5">
-            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                
-                <!-- أزرار اليوم السابق والتالي -->
-                <div class="flex items-center justify-between sm:justify-start gap-2">
-                    <button id="prev-day-btn" class="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 font-bold text-sm transition">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-                        </svg>
-                        <span>اليوم السابق</span>
-                    </button>
-
-                    <button id="today-btn" class="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 active:scale-95 text-white font-bold text-sm shadow-sm shadow-sky-200 transition">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-                        </svg>
-                        <span>العودة لليوم</span>
-                    </button>
-
-                    <button id="next-day-btn" class="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 font-bold text-sm transition">
-                        <span>اليوم التالي</span>
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-                        </svg>
-                    </button>
+    <!-- المحتوى الرئيسي: الجدول الموحد في صفحة واحدة -->
+    <main class="w-full px-2 sm:px-3 py-2 flex-1 min-h-0 flex flex-col">
+        <section class="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden w-full flex-1 min-h-0 flex flex-col">
+            <!-- شريط عنوان اليوم الحالي / المعروض -->
+            <div class="px-4 py-2 bg-gradient-to-l from-[#0f2f54] via-[#164273] to-sky-800 text-white flex flex-wrap items-center justify-between gap-2 shrink-0">
+                <div class="flex flex-wrap items-center gap-2">
+                    <h2 id="active-day-title" class="text-base sm:text-lg font-black">—</h2>
+                    <span id="active-day-badge" class="hidden px-2.5 py-0.5 rounded-full bg-emerald-400 text-slate-950 text-[11px] sm:text-xs font-black">اليوم</span>
+                    <span id="selected-day-badge" class="hidden px-2.5 py-0.5 rounded-full bg-indigo-400 text-slate-950 text-[11px] sm:text-xs font-black">معروض</span>
                 </div>
-
-                <!-- قائمة اختيار سريعة للتاريخ -->
-                <div class="flex items-center gap-2 w-full lg:w-auto">
-                    <label for="date-select" class="text-sm font-bold text-slate-600 whitespace-nowrap">اختر يوماً:</label>
-                    <select id="date-select" class="flex-1 lg:w-64 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-sky-500 focus:ring-2 focus:ring-sky-200 outline-none text-sm font-bold text-slate-700 transition cursor-pointer">
-                        <!-- سيتم تعبئة الخيارات تلقائياً عبر JavaScript -->
-                    </select>
+                <div id="live-status-info" class="text-xs sm:text-sm font-bold text-sky-100">
+                    الخروج المسموح: بعد مرور ثلاثة أرباع الوقت (75% من المدة)
                 </div>
             </div>
 
-            <!-- فاصل -->
-            <hr class="my-4 border-slate-100">
+            <!-- الجدول -->
+            <div class="flex-1 overflow-auto min-h-0">
+                <table class="w-full text-right border-separate border-spacing-0 min-w-[1100px]">
+                    <thead>
+                        <tr class="text-white text-sm sm:text-base">
+                            <th class="py-2 px-3 font-black bg-[#0f2f54] border-l border-white/15 w-[12%]">اليوم والتاريخ</th>
+                            <th class="py-2 px-3 font-black bg-sky-700 border-l border-white/15 w-[22%]">الصف التاسع</th>
+                            <th class="py-2 px-3 font-black bg-emerald-700 border-l border-white/15 w-[22%]">الصف العاشر</th>
+                            <th class="py-2 px-3 font-black bg-indigo-700 border-l border-white/15 w-[22%]">الصف الحادي عشر</th>
+                            <th class="py-2 px-3 font-black bg-rose-700 w-[22%]">الصف الثاني عشر</th>
+                        </tr>
+                    </thead>
+                    <tbody id="exam-tbody" class="divide-y divide-slate-200 text-xs sm:text-sm"></tbody>
+                </table>
+            </div>
 
-            <!-- فلتر الصفوف الدراسية -->
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <span class="text-sm font-bold text-slate-600 flex items-center gap-2">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-sky-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
-                    </svg>
-                    تصفية حسب الصف:
-                </span>
-                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:pb-0" id="grade-filters">
-                    <button data-grade="all" class="filter-btn active px-4 py-2 rounded-xl text-sm font-bold transition whitespace-nowrap bg-slate-800 text-white shadow-sm">
-                        الكل
-                    </button>
-                    <button data-grade="grade9" class="filter-btn px-4 py-2 rounded-xl text-sm font-bold transition whitespace-nowrap bg-sky-50 text-sky-700 border border-sky-200 hover:bg-sky-100">
-                        الصف التاسع
-                    </button>
-                    <button data-grade="grade10" class="filter-btn px-4 py-2 rounded-xl text-sm font-bold transition whitespace-nowrap bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100">
-                        الصف العاشر
-                    </button>
-                    <button data-grade="grade11" class="filter-btn px-4 py-2 rounded-xl text-sm font-bold transition whitespace-nowrap bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100">
-                        الصف الحادي عشر
-                    </button>
-                </div>
+            <!-- مفتاح الألوان -->
+            <div class="px-4 py-2 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center gap-x-5 gap-y-1 text-[11px] sm:text-xs font-extrabold text-slate-700 shrink-0">
+                <span class="text-[#0f2f54] font-black">مفتاح الألوان:</span>
+                <span class="inline-flex items-center gap-1.5"><i class="w-3 h-3 rounded-sm bg-[#0f3d6e] inline-block"></i> الرياضيات</span>
+                <span class="inline-flex items-center gap-1.5"><i class="w-3 h-3 rounded-sm bg-[#0284c7] inline-block"></i> اللغات والآداب</span>
+                <span class="inline-flex items-center gap-1.5"><i class="w-3 h-3 rounded-sm bg-[#059669] inline-block"></i> العلوم والفيزياء</span>
+                <span class="inline-flex items-center gap-1.5"><i class="w-3 h-3 rounded-sm bg-[#ca8a04] inline-block"></i> التربية الإسلامية</span>
+                <span class="inline-flex items-center gap-1.5"><i class="w-3 h-3 rounded-sm bg-[#dc2626] inline-block"></i> الدراسات والمواد الأدبية</span>
+                <span class="inline-flex items-center gap-1.5"><i class="w-3 h-3 rounded-sm bg-[#4f46e5] inline-block"></i> مواد التخصص والمهارات</span>
             </div>
         </section>
-
-        <!-- بطاقة عرض اليوم المحدد -->
-        <section id="selected-day-banner" class="bg-gradient-to-l from-white to-sky-50/70 rounded-3xl border border-slate-200/80 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
-            <div>
-                <div class="flex items-center gap-2 mb-1">
-                    <span id="day-status-badge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-sky-100 text-sky-800">
-                        اختبار اليوم
-                    </span>
-                    <span id="is-actual-today-badge" class="hidden px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800">
-                        تاريخ الجهاز الحالي
-                    </span>
-                </div>
-                <h2 id="selected-day-title" class="text-2xl md:text-3xl font-black text-navy-900">
-                    --
-                </h2>
-            </div>
-            <div id="day-summary-count" class="text-sm font-bold text-slate-600 bg-white px-4 py-2.5 rounded-2xl border border-slate-200 shadow-xs self-start sm:self-center">
-                --
-            </div>
-        </section>
-
-        <!-- منطقة عرض بطاقات الاختبارات -->
-        <section id="exams-container" class="grid grid-cols-1 md:grid-cols-3 gap-5">
-            <!-- يتم توليد البطاقات ديناميكياً هنا -->
-        </section>
-
     </main>
 
-    <!-- التذييل -->
-    <footer class="mt-auto bg-white border-t border-slate-200 py-5 px-4 text-center">
-        <p class="text-xs md:text-sm text-slate-500 font-medium">
-            الجدول الموحد لامتحانات الصفوف التاسع والعاشر والحادي عشر &bull; الدور الأول - العام الدراسي 2026 / 2027 م
-        </p>
-    </footer>
-
     <script>
-        /**
-         * قاعدة بيانات الامتحانات المستخرجة بدقة من الجدول الموحد
-         */
-        const EXAM_SCHEDULE = {
-            "2026-12-20": {
-                dayName: "الأحد",
-                displayDate: "2026/12/20 م",
-                type: "exam",
-                grades: {
-                    grade9: [
-                        { subject: "الرياضيات", duration: "ساعة ونصف", time: "08:00 - 09:30 ص" }
-                    ],
-                    grade10: [
-                        { subject: "الرياضيات", duration: "ساعتان ونصف", time: "08:00 - 10:30 ص" }
-                    ],
+        (function () {
+            'use strict';
+
+            // بيانات الجدول الموحد المعتمدة (تمت إضافة الأيام المشتركة فقط للصف الثاني عشر من الصورة المرفقة)
+            const SCHEDULE = [
+                {
+                    key: '2026-12-20',
+                    day: 'الأحد',
+                    date: '2026/12/20 م',
+                    type: 'exam',
+                    grade9:  [{ name: 'الرياضيات', start: '08:00 ص', end: '09:30 ص', dur: 'ساعة ونصف', cat: 'math' }],
+                    grade10: [{ name: 'الرياضيات', start: '08:00 ص', end: '10:30 ص', dur: 'ساعتان ونصف', cat: 'math' }],
+                    grade11: [{ name: 'الرياضيات الأساسية / المتقدمة', start: '08:00 ص', end: '10:30 ص', dur: 'ساعتان ونصف', cat: 'math' }],
+                    grade12: []
+                },
+                {
+                    key: '2026-12-21',
+                    day: 'الاثنين',
+                    date: '2026/12/21 م',
+                    type: 'exam',
+                    grade9:  [{ name: 'الدراسات الاجتماعية', start: '08:00 ص', end: '09:30 ص', dur: 'ساعة ونصف', cat: 'social' }],
+                    grade10: [{ name: 'الدراسات الاجتماعية', start: '08:00 ص', end: '10:00 ص', dur: 'ساعتان', cat: 'social' }],
                     grade11: [
-                        { subject: "الرياضيات الأساسية / المتقدمة", duration: "ساعتان ونصف", time: "08:00 - 10:30 ص" }
-                    ]
-                }
-            },
-            "2026-12-21": {
-                dayName: "الاثنين",
-                displayDate: "2026/12/21 م",
-                type: "exam",
-                grades: {
-                    grade9: [
-                        { subject: "الدراسات الاجتماعية", duration: "ساعة ونصف", time: "08:00 - 09:30 ص" }
+                        { name: 'اللغة الإنجليزية', start: '08:00 ص', end: '10:30 ص', dur: 'ساعتان ونصف', cat: 'lang' },
+                        { name: 'التخصصات / الرياضة / الفنون', start: '11:00 ص', end: '01:00 م', dur: 'ساعتان', cat: 'skills' }
                     ],
-                    grade10: [
-                        { subject: "الدراسات الاجتماعية", duration: "ساعتان", time: "08:00 - 10:00 ص" }
-                    ],
+                    grade12: []
+                },
+                {
+                    key: '2026-12-22',
+                    day: 'الثلاثاء',
+                    date: '2026/12/22 م',
+                    type: 'exam',
+                    grade9:  [{ name: 'اللغة الإنجليزية', start: '08:00 ص', end: '10:00 ص', dur: 'ساعتان', cat: 'lang' }],
+                    grade10: [{ name: 'اللغة الإنجليزية', start: '08:00 ص', end: '10:30 ص', dur: 'ساعتان ونصف', cat: 'lang' }],
                     grade11: [
-                        { subject: "اللغة الإنجليزية", duration: "ساعتان ونصف", time: "08:00 - 10:30 ص" },
-                        { subject: "التخصصات / الرياضة / الفنون", duration: "ساعتان", time: "11:00 ص - 01:00 م" }
-                    ]
-                }
-            },
-            "2026-12-22": {
-                dayName: "الثلاثاء",
-                displayDate: "2026/12/22 م",
-                type: "exam",
-                grades: {
-                    grade9: [
-                        { subject: "اللغة الإنجليزية", duration: "ساعتان", time: "08:00 - 10:00 ص" }
+                        { name: 'الكيمياء', start: '08:00 ص', end: '10:30 ص', dur: 'ساعتان ونصف', cat: 'science' },
+                        { name: 'الجغرافيا الاقتصادية', start: '11:00 ص', end: '01:00 م', dur: 'ساعتان', cat: 'social' }
                     ],
-                    grade10: [
-                        { subject: "اللغة الإنجليزية", duration: "ساعتان ونصف", time: "08:00 - 10:30 ص" }
-                    ],
+                    grade12: []
+                },
+                {
+                    key: '2026-12-23',
+                    day: 'الأربعاء',
+                    date: '2026/12/23 م',
+                    type: 'exam',
+                    grade9:  [{ name: 'الكيمياء', start: '08:00 ص', end: '09:30 ص', dur: 'ساعة ونصف', cat: 'science' }],
+                    grade10: [{ name: 'الكيمياء', start: '08:00 ص', end: '10:00 ص', dur: 'ساعتان', cat: 'science' }],
                     grade11: [
-                        { subject: "الكيمياء", duration: "ساعتان ونصف", time: "08:00 - 10:30 ص" },
-                        { subject: "الجغرافيا الاقتصادية", duration: "ساعتان", time: "11:00 ص - 01:00 م" }
-                    ]
-                }
-            },
-            "2026-12-23": {
-                dayName: "الأربعاء",
-                displayDate: "2026/12/23 م",
-                type: "exam",
-                grades: {
-                    grade9: [
-                        { subject: "الكيمياء", duration: "ساعة ونصف", time: "08:00 - 09:30 ص" }
+                        { name: 'التربية الإسلامية', start: '08:00 ص', end: '10:00 ص', dur: 'ساعتان', cat: 'islamic' },
+                        { name: 'اللغات', start: '10:30 ص', end: '12:00 م', dur: 'ساعة ونصف', cat: 'lang' }
                     ],
-                    grade10: [
-                        { subject: "الكيمياء", duration: "ساعتان", time: "08:00 - 10:00 ص" }
-                    ],
+                    grade12: []
+                },
+                {
+                    key: '2026-12-24',
+                    day: 'الخميس',
+                    date: '2026/12/24 م',
+                    type: 'exam',
+                    grade9:  [{ name: 'اللغة العربية', start: '08:00 ص', end: '10:00 ص', dur: 'ساعتان', cat: 'lang' }],
+                    grade10: [{ name: 'اللغة العربية', start: '08:00 ص', end: '11:00 ص', dur: 'ثلاث ساعات', cat: 'lang' }],
+                    grade11: [{ name: 'اللغة العربية', start: '08:00 ص', end: '11:00 ص', dur: 'ثلاث ساعات', cat: 'lang' }],
+                    grade12: []
+                },
+                {
+                    key: '2026-12-25',
+                    day: 'الجمعة والسبت',
+                    date: '25 – 26 / 12 / 2026 م',
+                    type: 'weekend',
+                    label: 'الجمعة والسبت 25 – 26 / 12 / 2026 م — إجازة نهاية الأسبوع'
+                },
+                {
+                    key: '2026-12-27',
+                    day: 'الأحد',
+                    date: '2026/12/27 م',
+                    type: 'exam',
+                    grade9:  [{ name: 'الفيزياء', start: '08:00 ص', end: '09:30 ص', dur: 'ساعة ونصف', cat: 'science' }],
+                    grade10: [{ name: 'الفيزياء', start: '08:00 ص', end: '10:00 ص', dur: 'ساعتان', cat: 'science' }],
                     grade11: [
-                        { subject: "التربية الإسلامية", duration: "ساعتان", time: "08:00 - 10:00 ص" },
-                        { subject: "اللغات", duration: "ساعة ونصف", time: "10:30 ص - 12:00 م" }
+                        { name: 'الفيزياء', start: '08:00 ص', end: '10:30 ص', dur: 'ساعتان ونصف', cat: 'science' },
+                        { name: 'التاريخ', start: '11:00 ص', end: '01:00 م', dur: 'ساعتان', cat: 'social' }
+                    ],
+                    grade12: [
+                        { name: 'تقنية المعلومات', start: '08:00 ص', end: '10:00 ص', dur: 'ساعتان', cat: 'skills' },
+                        { name: 'مهارات اللغة الإنجليزية', start: '10:30 ص', end: '01:30 م', dur: 'ثلاث ساعات', cat: 'lang' }
                     ]
-                }
-            },
-            "2026-12-24": {
-                dayName: "الخميس",
-                displayDate: "2026/12/24 م",
-                type: "exam",
-                grades: {
-                    grade9: [
-                        { subject: "اللغة العربية", duration: "ساعتان", time: "08:00 - 10:00 ص" }
-                    ],
-                    grade10: [
-                        { subject: "اللغة العربية", duration: "ثلاث ساعات", time: "08:00 - 11:00 ص" }
-                    ],
+                },
+                {
+                    key: '2026-12-28',
+                    day: 'الاثنين',
+                    date: '2026/12/28 م',
+                    type: 'exam',
+                    grade9:  [{ name: 'التربية الإسلامية', start: '08:00 ص', end: '10:00 ص', dur: 'ساعتان', cat: 'islamic' }],
+                    grade10: [{ name: 'التربية الإسلامية', start: '08:00 ص', end: '10:00 ص', dur: 'ساعتان', cat: 'islamic' }],
                     grade11: [
-                        { subject: "اللغة العربية", duration: "ثلاث ساعات", time: "08:00 - 11:00 ص", note: "ملاحظة: التوقيت الصحيح صباحاً" }
+                        { name: 'الدراسات الاجتماعية - هذا وطني', start: '08:00 ص', end: '10:00 ص', dur: 'ساعتان', cat: 'social' },
+                        { name: 'تقنية المعلومات', start: '10:30 ص', end: '12:30 م', dur: 'ساعتان', cat: 'skills' }
+                    ],
+                    grade12: [
+                        { name: 'مواد التخصصات الهندسية والصناعية *', start: '08:00 ص', end: '10:00 ص', dur: 'ساعتان', cat: 'skills' },
+                        { name: 'اللغة الإنجليزية (تخصصات السفر والسياحة وإدارة الأعمال وتقنية المعلومات)', start: '08:00 ص', end: '10:30 ص', dur: 'ساعتان ونصف', cat: 'lang' }
                     ]
-                }
-            },
-            "2026-12-25": {
-                dayName: "الجمعة",
-                displayDate: "2026/12/25 م",
-                type: "weekend",
-                message: "إجازة نهاية الأسبوع"
-            },
-            "2026-12-26": {
-                dayName: "السبت",
-                displayDate: "2026/12/26 م",
-                type: "weekend",
-                message: "إجازة نهاية الأسبوع"
-            },
-            "2026-12-27": {
-                dayName: "الأحد",
-                displayDate: "2026/12/27 م",
-                type: "exam",
-                grades: {
-                    grade9: [
-                        { subject: "الفيزياء", duration: "ساعة ونصف", time: "08:00 - 09:30 ص" }
-                    ],
-                    grade10: [
-                        { subject: "الفيزياء", duration: "ساعتان", time: "08:00 - 10:00 ص" }
-                    ],
-                    grade11: [
-                        { subject: "الفيزياء", duration: "ساعتان ونصف", time: "08:00 - 10:30 ص" },
-                        { subject: "التاريخ", duration: "ساعتان", time: "11:00 ص - 01:00 م" }
+                },
+                {
+                    key: '2026-12-29',
+                    day: 'الثلاثاء',
+                    date: '2026/12/29 م',
+                    type: 'exam',
+                    grade9:  [{ name: 'الأحياء', start: '08:00 ص', end: '09:30 ص', dur: 'ساعة ونصف', cat: 'science' }],
+                    grade10: [{ name: 'الأحياء', start: '08:00 ص', end: '10:00 ص', dur: 'ساعتان', cat: 'science' }],
+                    grade11: [{ name: 'العلوم البيئية', start: '08:00 ص', end: '10:30 ص', dur: 'ساعتان ونصف', cat: 'science' }],
+                    grade12: [
+                        { name: 'اللغة الفرنسية / الألمانية / الصينية', start: '08:00 ص', end: '10:00 ص', dur: 'ساعتان', cat: 'lang' },
+                        { name: 'الرياضة المدرسية / الفنون التشكيلية / المهارات الموسيقية', start: '10:30 ص', end: '12:30 م', dur: 'ساعتان', cat: 'skills' }
                     ]
-                }
-            },
-            "2026-12-28": {
-                dayName: "الاثنين",
-                displayDate: "2026/12/28 م",
-                type: "exam",
-                grades: {
-                    grade9: [
-                        { subject: "التربية الإسلامية", duration: "ساعتان", time: "08:00 - 10:00 ص" }
-                    ],
-                    grade10: [
-                        { subject: "التربية الإسلامية", duration: "ساعتان", time: "08:00 - 10:00 ص" }
-                    ],
-                    grade11: [
-                        { subject: "الدراسات الاجتماعية - هذا وطني", duration: "ساعتان", time: "08:00 - 10:00 ص" },
-                        { subject: "تقنية المعلومات", duration: "ساعتان", time: "10:30 ص - 12:30 م" }
-                    ]
-                }
-            },
-            "2026-12-29": {
-                dayName: "الثلاثاء",
-                displayDate: "2026/12/29 م",
-                type: "exam",
-                grades: {
-                    grade9: [
-                        { subject: "الأحياء", duration: "ساعة ونصف", time: "08:00 - 09:30 ص" }
-                    ],
-                    grade10: [
-                        { subject: "الأحياء", duration: "ساعتان", time: "08:00 - 10:00 ص" }
-                    ],
-                    grade11: [
-                        { subject: "العلوم البيئية", duration: "ساعتان ونصف", time: "08:00 - 10:30 ص" }
-                    ]
-                }
-            },
-            "2026-12-30": {
-                dayName: "الأربعاء",
-                displayDate: "2026/12/30 م",
-                type: "exam",
-                grades: {
-                    grade9: [],
+                },
+                {
+                    key: '2026-12-30',
+                    day: 'الأربعاء',
+                    date: '2026/12/30 م',
+                    type: 'exam',
+                    grade9:  [],
                     grade10: [],
                     grade11: [
-                        { subject: "الأحياء", duration: "ساعتان ونصف", time: "08:00 - 10:30 ص" },
-                        { subject: "مهارات اللغة الإنجليزية", duration: "ساعتان ونصف", time: "11:00 ص - 01:30 م" }
-                    ]
+                        { name: 'الأحياء', start: '08:00 ص', end: '10:30 ص', dur: 'ساعتان ونصف', cat: 'science' },
+                        { name: 'مهارات اللغة الإنجليزية', start: '11:00 ص', end: '01:30 م', dur: 'ساعتان ونصف', cat: 'lang' }
+                    ],
+                    grade12: []
+                },
+                {
+                    key: '2026-12-31',
+                    day: 'الخميس',
+                    date: '2026/12/31 م',
+                    type: 'exam',
+                    grade9:  [],
+                    grade10: [],
+                    grade11: [
+                        { name: 'مواد التخصصات الهندسية والصناعية', start: '08:00 ص', end: '10:00 ص', dur: 'ساعتان', cat: 'skills' }
+                    ],
+                    grade12: []
+                }
+            ];
+
+            const CAT_COLORS = {
+                math: 'bg-[#0f3d6e]',
+                lang: 'bg-[#0284c7]',
+                science: 'bg-[#059669]',
+                islamic: 'bg-[#ca8a04]',
+                social: 'bg-[#dc2626]',
+                skills: 'bg-[#4f46e5]'
+            };
+
+            // تحديث الساعة الرقمية المبهجة كل ثانية
+            function updateDigitalClock() {
+                const now = new Date();
+                let hours = now.getHours();
+                const minutes = String(now.getMinutes()).padStart(2, '0');
+                const seconds = String(now.getSeconds()).padStart(2, '0');
+                const period = hours >= 12 ? 'م' : 'ص';
+                const greeting = hours < 12 ? 'صباحكم توفيق ونجاح' : 'مساؤكم خير وبركة';
+                hours = hours % 12 || 12;
+
+                const hEl = document.getElementById('clock-hours');
+                const mEl = document.getElementById('clock-minutes');
+                const sEl = document.getElementById('clock-seconds');
+                const pEl = document.getElementById('clock-period');
+                const gEl = document.getElementById('clock-greeting');
+                const dEl = document.getElementById('clock-date');
+
+                if (hEl) hEl.textContent = String(hours).padStart(2, '0');
+                if (mEl) mEl.textContent = minutes;
+                if (sEl) sEl.textContent = seconds;
+                if (pEl) pEl.textContent = period;
+                if (gEl) gEl.textContent = greeting;
+
+                if (dEl) {
+                    const days = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+                    const dayName = days[now.getDay()];
+                    const y = now.getFullYear();
+                    const m = String(now.getMonth() + 1).padStart(2, '0');
+                    const d = String(now.getDate()).padStart(2, '0');
+                    dEl.textContent = `${dayName} — ${y}/${m}/${d} م`;
                 }
             }
-        };
 
-        /**
-         * إعدادات التصميم والألوان لكل صف (مستوحاة من الجدول الأصلي)
-         */
-        const GRADE_META = {
-            grade9: {
-                title: "الصف التاسع",
-                headerBg: "bg-gradient-to-l from-sky-600 to-cyan-500",
-                cardBorder: "border-sky-200",
-                badgeBg: "bg-sky-100 text-sky-800",
-                itemBg: "bg-sky-50/70 border-sky-100",
-                iconColor: "text-sky-600"
-            },
-            grade10: {
-                title: "الصف العاشر",
-                headerBg: "bg-gradient-to-l from-emerald-600 to-teal-500",
-                cardBorder: "border-emerald-200",
-                badgeBg: "bg-emerald-100 text-emerald-800",
-                itemBg: "bg-emerald-50/70 border-emerald-100",
-                iconColor: "text-emerald-600"
-            },
-            grade11: {
-                title: "الصف الحادي عشر",
-                headerBg: "bg-gradient-to-l from-indigo-600 to-violet-500",
-                cardBorder: "border-indigo-200",
-                badgeBg: "bg-indigo-100 text-indigo-800",
-                itemBg: "bg-indigo-50/70 border-indigo-100",
-                iconColor: "text-indigo-600"
-            }
-        };
-
-        const SCHEDULE_DATES = Object.keys(EXAM_SCHEDULE);
-        let currentGradeFilter = 'all';
-        let selectedDateKey = '';
-
-        /**
-         * تحويل كائن Date إلى صيغة YYYY-MM-DD حسب التوقيت المحلي للجهاز
-         */
-        function formatDateKey(dateObj) {
-            const year = dateObj.getFullYear();
-            const month = String(dateObj.getMonth() + 1).padStart(2, '0');
-            const day = String(dateObj.getDate()).padStart(2, '0');
-            return `${year}-${month}-${day}`;
-        }
-
-        /**
-         * الحصول على اسم اليوم بالعربية من كائن Date
-         */
-        function getArabicDayName(dateObj) {
-            const days = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
-            return days[dateObj.getDay()];
-        }
-
-        /**
-         * تحديث الساعة والتاريخ الحي في الشريط العلوي
-         */
-        function updateLiveClock() {
-            const now = new Date();
-            const hours = String(now.getHours()).padStart(2, '0');
-            const minutes = String(now.getMinutes()).padStart(2, '0');
-            const seconds = String(now.getSeconds()).padStart(2, '0');
-            
-            document.getElementById('live-clock').textContent = `${hours}:${minutes}:${seconds}`;
-            
-            const dayName = getArabicDayName(now);
-            const dateStr = `${now.getFullYear()}/${String(now.getMonth() + 1).padStart(2, '0')}/${String(now.getDate()).padStart(2, '0')} م`;
-            document.getElementById('live-date-label').textContent = `${dayName}، ${dateStr}`;
-        }
-
-        /**
-         * تعبئة القائمة المنسدلة بأيام الجدول
-         */
-        function populateDateSelect() {
-            const select = document.getElementById('date-select');
-            select.innerHTML = '';
-
-            SCHEDULE_DATES.forEach(dateKey => {
-                const entry = EXAM_SCHEDULE[dateKey];
-                const option = document.createElement('option');
-                option.value = dateKey;
-                const suffix = entry.type === 'weekend' ? ' (إجازة)' : '';
-                option.textContent = `${entry.dayName} - ${entry.displayDate}${suffix}`;
-                select.appendChild(option);
-            });
-        }
-
-        /**
-         * رسم وتحديث واجهة اختبارات اليوم المحدد
-         */
-        function renderDay(dateKey) {
-            selectedDateKey = dateKey;
-            const todayKey = formatDateKey(new Date());
-            const isActualToday = (dateKey === todayKey);
-
-            // تحديث القائمة المنسدلة إن كان التاريخ موجوداً فيها
-            const select = document.getElementById('date-select');
-            if (EXAM_SCHEDULE[dateKey]) {
-                select.value = dateKey;
+            function getTodayKey() {
+                const now = new Date();
+                const y = now.getFullYear();
+                const m = String(now.getMonth() + 1).padStart(2, '0');
+                const d = String(now.getDate()).padStart(2, '0');
+                const key = `${y}-${m}-${d}`;
+                return key === '2026-12-26' ? '2026-12-25' : key;
             }
 
-            // تحديث أزرار التنقل (السابق / التالي)
-            const currentIndex = SCHEDULE_DATES.indexOf(dateKey);
-            const prevBtn = document.getElementById('prev-day-btn');
-            const nextBtn = document.getElementById('next-day-btn');
-            
-            prevBtn.disabled = currentIndex === 0;
-            prevBtn.classList.toggle('opacity-40', currentIndex === 0);
-            prevBtn.classList.toggle('cursor-not-allowed', currentIndex === 0);
-
-            nextBtn.disabled = currentIndex === SCHEDULE_DATES.length - 1;
-            nextBtn.classList.toggle('opacity-40', currentIndex === SCHEDULE_DATES.length - 1);
-            nextBtn.classList.toggle('cursor-not-allowed', currentIndex === SCHEDULE_DATES.length - 1);
-
-            // شارة "تاريخ الجهاز الحالي"
-            const todayBadge = document.getElementById('is-actual-today-badge');
-            todayBadge.classList.toggle('hidden', !isActualToday);
-
-            const titleEl = document.getElementById('selected-day-title');
-            const statusBadge = document.getElementById('day-status-badge');
-            const summaryCount = document.getElementById('day-summary-count');
-            const container = document.getElementById('exams-container');
-
-            const dayData = EXAM_SCHEDULE[dateKey];
-
-            // حالة: اليوم خارج جدول الامتحانات
-            if (!dayData) {
-                const dateObj = new Date(dateKey + 'T00:00:00');
-                const dayName = isNaN(dateObj.getTime()) ? '' : getArabicDayName(dateObj);
-                titleEl.textContent = `${dayName} ${dateKey.replaceAll('-', '/')} م`;
-                statusBadge.textContent = 'خارج أيام الجدول';
-                statusBadge.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-slate-200 text-slate-700';
-                summaryCount.textContent = '0 اختبارات';
-
-                container.className = 'grid grid-cols-1';
-                container.innerHTML = `
-                    <div class="fade-in bg-white rounded-3xl border border-slate-200 shadow-sm p-8 md:p-12 text-center">
-                        <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-slate-100 flex items-center justify-center">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                            </svg>
-                        </div>
-                        <h3 class="text-xl md:text-2xl font-extrabold text-slate-800 mb-2">لا توجد اختبارات مجدولة لهذا اليوم</h3>
-                        <p class="text-slate-500 max-w-md mx-auto mb-6">
-                            هذا التاريخ يقع خارج فترة الجدول الموحد للامتحانات (من 20 إلى 30 ديسمبر 2026 م). يمكنك استعراض أيام الامتحانات باستخدام القائمة أعلاه.
-                        </p>
-                        <button onclick="renderDay('${SCHEDULE_DATES[0]}')" class="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm shadow-sm transition">
-                            استعراض أول يوم في الجدول (الأحد 2026/12/20)
-                        </button>
-                    </div>
-                `;
-                return;
+            function resolveKey(key) {
+                if (SCHEDULE.some(r => r.key === key)) return key;
+                return '2026-12-23';
             }
 
-            // تحديث العنوان الرئيسي لليوم
-            titleEl.textContent = `${dayData.dayName} ${dayData.displayDate}`;
-
-            // حالة: إجازة نهاية الأسبوع
-            if (dayData.type === 'weekend') {
-                statusBadge.textContent = 'إجازة نهاية الأسبوع';
-                statusBadge.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800';
-                summaryCount.textContent = 'راحة / لا توجد اختبارات';
-
-                container.className = 'grid grid-cols-1';
-                container.innerHTML = `
-                    <div class="fade-in bg-gradient-to-b from-amber-50 to-white rounded-3xl border border-amber-200 shadow-sm p-8 md:p-12 text-center">
-                        <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-amber-100 flex items-center justify-center">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-                            </svg>
-                        </div>
-                        <h3 class="text-2xl font-black text-amber-900 mb-2">إجازة نهاية الأسبوع</h3>
-                        <p class="text-amber-700 font-medium max-w-md mx-auto mb-6">
-                            لا توجد اختبارات مجدولة يوم ${dayData.dayName}. نتمنى لجميع الطلبة إجازة سعيدة ومراجعة مثمرة للاختبارات القادمة!
-                        </p>
-                        <button onclick="renderDay('2026-12-27')" class="px-6 py-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm shadow-sm transition">
-                            الانتقال إلى اختبار الأحد القادم (2026/12/27)
-                        </button>
-                    </div>
-                `;
-                return;
+            function toMinutes(timeStr) {
+                const match = String(timeStr || '').trim().match(/^(\d{1,2}):(\d{2})\s*(ص|م)$/);
+                if (!match) return null;
+                let h = parseInt(match[1], 10);
+                const m = parseInt(match[2], 10);
+                const p = match[3];
+                if (p === 'ص' && h === 12) h = 0;
+                if (p === 'م' && h !== 12) h += 12;
+                return h * 60 + m;
             }
 
-            // حالة: يوم اختبار
-            statusBadge.textContent = isActualToday ? 'اختبار اليوم' : 'عرض يوم اختبار';
-            statusBadge.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-sky-100 text-sky-800';
+            function formatMinutes(totalMin) {
+                const wrapped = ((Math.round(totalMin) % 1440) + 1440) % 1440;
+                let h = Math.floor(wrapped / 60);
+                const m = wrapped % 60;
+                const p = h >= 12 ? 'م' : 'ص';
+                h = h % 12 || 12;
+                return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')} ${p}`;
+            }
 
-            const gradesToShow = currentGradeFilter === 'all'
-                ? ['grade9', 'grade10', 'grade11']
-                : [currentGradeFilter];
+            function getExitTimeLabel(startStr, endStr) {
+                const s = toMinutes(startStr);
+                let e = toMinutes(endStr);
+                if (s === null || e === null) return '';
+                if (e < s) e += 1440;
+                const exitAt = s + (e - s) * 0.75;
+                return formatMinutes(exitAt);
+            }
 
-            // حساب إجمالي عدد المواد المعروضة
-            let totalExamsCount = 0;
-            gradesToShow.forEach(g => {
-                totalExamsCount += (dayData.grades[g] || []).length;
-            });
-            summaryCount.textContent = totalExamsCount === 1
-                ? 'مادة واحدة معروضة'
-                : `${totalExamsCount} مواد معروضة`;
+            function getExamStatus(rowKey, startStr, endStr) {
+                const todayKey = resolveKey(getTodayKey());
+                if (rowKey !== todayKey) {
+                    return { label: 'مجدول', cls: 'bg-slate-100 text-slate-600 border-slate-200', pct: null, canExit: false };
+                }
 
-            // ضبط تخطيط الشبكة حسب الفلتر
-            container.className = currentGradeFilter === 'all'
-                ? 'grid grid-cols-1 md:grid-cols-3 gap-5'
-                : 'grid grid-cols-1 max-w-2xl mx-auto w-full';
+                const now = new Date();
+                const nowMin = now.getHours() * 60 + now.getMinutes();
+                const s = toMinutes(startStr);
+                let e = toMinutes(endStr);
+                if (s === null || e === null) {
+                    return { label: 'مجدول', cls: 'bg-slate-100 text-slate-600 border-slate-200', pct: null, canExit: false };
+                }
+                if (e < s) e += 1440;
 
-            // بناء البطاقات
-            container.innerHTML = gradesToShow.map(gradeKey => {
-                const meta = GRADE_META[gradeKey];
-                const exams = dayData.grades[gradeKey] || [];
+                const exitAt = s + (e - s) * 0.75;
 
-                const examsHtml = exams.length > 0
-                    ? exams.map(exam => `
-                        <div class="p-4 rounded-2xl border ${meta.itemBg} space-y-2.5">
-                            <div class="flex items-start justify-between gap-2">
-                                <h4 class="text-lg font-extrabold text-slate-900 leading-snug">
-                                    ${exam.subject}
-                                </h4>
+                if (nowMin < s) {
+                    return { label: 'لم يبدأ', cls: 'bg-sky-50 text-sky-800 border-sky-200', pct: null, canExit: false };
+                }
+                if (nowMin >= s && nowMin < exitAt) {
+                    const pct = Math.min(100, Math.max(0, Math.round(((nowMin - s) / (e - s)) * 100)));
+                    return { label: 'جارٍ الآن', cls: 'bg-emerald-100 text-emerald-900 border-emerald-300', pct, canExit: false };
+                }
+                if (nowMin >= exitAt && nowMin <= e) {
+                    const pct = Math.min(100, Math.max(75, Math.round(((nowMin - s) / (e - s)) * 100)));
+                    return { label: 'خروج مسموح', cls: 'bg-amber-100 text-amber-900 border-amber-300', pct, canExit: true };
+                }
+                return { label: 'انتهى', cls: 'bg-slate-100 text-slate-500 border-slate-200', pct: null, canExit: false };
+            }
+
+            let selectedKey = resolveKey(getTodayKey());
+
+            function renderCell(rowKey, list, isToday) {
+                if (!list || !list.length) {
+                    return '<span class="text-slate-400 font-bold">—</span>';
+                }
+                const titleCls = isToday
+                    ? 'font-black text-base sm:text-lg text-[#0f2f54] leading-tight'
+                    : 'font-bold text-[11px] sm:text-xs text-slate-700 leading-tight';
+                const timeCls = isToday
+                    ? 'text-xs sm:text-[13px] text-slate-800 font-extrabold tabular-nums'
+                    : 'text-[10px] sm:text-[11px] text-slate-500 font-semibold tabular-nums';
+                const exitCls = isToday
+                    ? 'text-xs sm:text-[13px] text-amber-800 font-black mt-0.5'
+                    : 'text-[10px] text-amber-700/80 font-bold';
+                const badgeCls = isToday
+                    ? 'px-2.5 py-0.5 rounded-full border text-[11px] sm:text-xs font-black shrink-0'
+                    : 'px-1.5 py-0.5 rounded-full border text-[9px] sm:text-[10px] font-bold shrink-0';
+                const dotCls = isToday ? 'w-3 h-3 mt-1.5' : 'w-2 h-2 mt-1';
+
+                return list.map(sub => {
+                    const st = getExamStatus(rowKey, sub.start, sub.end);
+                    const exitLabel = getExitTimeLabel(sub.start, sub.end);
+                    const endClass = st.canExit ? 'line-through decoration-amber-600 decoration-2 text-amber-800' : '';
+                    const progress = st.pct !== null
+                        ? `<div class="w-full h-1.5 rounded-full bg-slate-200 overflow-hidden mt-1"><div class="h-full ${st.canExit ? 'bg-amber-500' : 'bg-emerald-600'} rounded-full" style="width:${st.pct}%"></div></div>`
+                        : '';
+                    return `
+                        <div class="flex items-start justify-between gap-1.5 leading-snug">
+                            <div class="flex items-start gap-1.5 min-w-0">
+                                <span class="${dotCls} rounded-full ${CAT_COLORS[sub.cat] || 'bg-slate-400'} shrink-0"></span>
+                                <div class="min-w-0">
+                                    <div class="${titleCls}">${sub.name}</div>
+                                    <div class="${timeCls}">
+                                        ${sub.start} - <span class="${endClass}">${sub.end}</span> (${sub.dur})
+                                    </div>
+                                    ${exitLabel ? `<div class="${exitCls}">خروج مسموح بعد 75%: ${exitLabel}</div>` : ''}
+                                    ${progress}
+                                </div>
                             </div>
-                            <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
-                                <span class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 ${meta.iconColor}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                    </svg>
-                                    ${exam.time}
-                                </span>
-                                <span class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg ${meta.badgeBg}">
-                                    المدة: ${exam.duration}
-                                </span>
-                            </div>
-                            ${exam.note ? `
-                                <p class="text-[11px] font-bold text-amber-700 bg-amber-50 border border-amber-200/70 rounded-lg px-2.5 py-1.5">
-                                    ${exam.note}
-                                </p>
-                            ` : ''}
-                        </div>
-                    `).join('')
-                    : `
-                        <div class="p-6 rounded-2xl bg-slate-50 border border-dashed border-slate-200 text-center">
-                            <div class="w-12 h-12 mx-auto mb-2 rounded-full bg-slate-100 flex items-center justify-center text-slate-400">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                                </svg>
-                            </div>
-                            <p class="font-bold text-slate-500 text-sm">لا يوجد اختبار لهذا الصف اليوم</p>
+                            <span class="${badgeCls} ${st.cls}">${st.label}</span>
                         </div>
                     `;
+                }).join(`<hr class="${isToday ? 'my-1.5 border-emerald-200/80' : 'my-1 border-slate-100'}">`);
+            }
 
-                return `
-                    <article class="fade-in bg-white rounded-3xl border ${meta.cardBorder} shadow-sm overflow-hidden flex flex-col">
-                        <div class="${meta.headerBg} px-5 py-4 text-white flex items-center justify-between">
-                            <h3 class="text-lg font-extrabold tracking-wide">${meta.title}</h3>
-                            <span class="text-xs font-bold bg-white/20 px-2.5 py-1 rounded-full">
-                                ${exams.length > 0 ? (exams.length === 1 ? 'مادة واحدة' : 'مادتان') : 'لا يوجد'}
-                            </span>
-                        </div>
-                        <div class="p-4 flex-1 flex flex-col gap-3 justify-center">
-                            ${examsHtml}
-                        </div>
-                    </article>
-                `;
-            }).join('');
-        }
+            function renderTable() {
+                const tbody = document.getElementById('exam-tbody');
+                const titleEl = document.getElementById('active-day-title');
+                const todayBadge = document.getElementById('active-day-badge');
+                const selectedBadge = document.getElementById('selected-day-badge');
+                if (!tbody) return;
 
-        /**
-         * تهيئة الأحداث عند تحميل الصفحة
-         */
-        document.addEventListener('DOMContentLoaded', () => {
-            // 1. تشغيل الساعة الحية
-            updateLiveClock();
-            setInterval(updateLiveClock, 1000);
+                const todayKey = getTodayKey();
+                const visibleSchedule = SCHEDULE.filter(row => row.key >= todayKey);
 
-            // 2. تعبئة قائمة الأيام
-            populateDateSelect();
-
-            // 3. عرض تاريخ الجهاز الحالي تلقائياً
-            const todayKey = formatDateKey(new Date());
-            renderDay(todayKey);
-
-            // 4. زر اليوم السابق
-            document.getElementById('prev-day-btn').addEventListener('click', () => {
-                const idx = SCHEDULE_DATES.indexOf(selectedDateKey);
-                if (idx > 0) {
-                    renderDay(SCHEDULE_DATES[idx - 1]);
-                } else if (idx === -1) {
-                    renderDay(SCHEDULE_DATES[0]);
+                if (!visibleSchedule.some(row => row.key === selectedKey)) {
+                    selectedKey = visibleSchedule[0]?.key || todayKey;
                 }
-            });
+                const activeRow = visibleSchedule.find(r => r.key === selectedKey) || visibleSchedule[0] || SCHEDULE[0];
 
-            // 5. زر اليوم التالي
-            document.getElementById('next-day-btn').addEventListener('click', () => {
-                const idx = SCHEDULE_DATES.indexOf(selectedDateKey);
-                if (idx >= 0 && idx < SCHEDULE_DATES.length - 1) {
-                    renderDay(SCHEDULE_DATES[idx + 1]);
-                } else if (idx === -1) {
-                    renderDay(SCHEDULE_DATES[0]);
-                }
-            });
+                if (titleEl) titleEl.textContent = `${activeRow.day} — ${activeRow.date}`;
+                if (todayBadge) todayBadge.classList.toggle('hidden', activeRow.key !== todayKey);
+                if (selectedBadge) selectedBadge.classList.toggle('hidden', activeRow.key === todayKey);
 
-            // 6. زر العودة لليوم الحالي
-            document.getElementById('today-btn').addEventListener('click', () => {
-                renderDay(formatDateKey(new Date()));
-            });
+                tbody.innerHTML = visibleSchedule.map(row => {
+                    const isToday = row.key === todayKey || (todayKey === '2026-12-26' && row.key === '2026-12-25');
+                    const isSelected = row.key === selectedKey && !isToday;
+                    const isActive = row.key === selectedKey;
 
-            // 7. القائمة المنسدلة لاختيار التاريخ
-            document.getElementById('date-select').addEventListener('change', (e) => {
-                renderDay(e.target.value);
-            });
+                    if (row.type === 'weekend') {
+                        return `
+                            <tr data-key="${row.key}" class="bg-amber-50/90 hover:bg-amber-100/80 cursor-pointer transition ${isToday ? 'today-highlight' : 'other-day-row'} ${isActive && !isToday ? 'selected-highlight' : ''}">
+                                <td colspan="5" class="${isActive ? 'selected-exam px-3 text-base sm:text-lg' : 'compact-exam px-2 text-[11px] sm:text-xs'} text-center font-black text-amber-900">
+                                    ${row.label}
+                                    ${isToday ? '<span class="mr-2 px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[11px] sm:text-xs">اليوم</span>' : ''}
+                                </td>
+                            </tr>
+                        `;
+                    }
 
-            // 8. أزرار فلتر الصفوف
-            const filterBtns = document.querySelectorAll('.filter-btn');
-            filterBtns.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    currentGradeFilter = btn.dataset.grade;
+                    const padCls = isActive ? 'selected-exam px-3' : 'compact-exam px-2';
+                    const cellTodayCls = isActive ? 'font-black' : 'font-bold';
+                    const dayTextCls = isActive ? 'text-lg sm:text-xl font-black text-[#0f2f54]' : 'text-[11px] sm:text-xs font-bold text-slate-700';
+                    const dateTextCls = isActive ? 'text-xs sm:text-sm text-slate-700 font-extrabold' : 'text-[10px] sm:text-[11px] text-slate-500 font-semibold';
+                    const activeCellFlag = isActive;
 
-                    // إعادة ضبط تنسيق الأزرار
-                    filterBtns.forEach(b => {
-                        b.className = 'filter-btn px-4 py-2 rounded-xl text-sm font-bold transition whitespace-nowrap ';
-                        const g = b.dataset.grade;
-                        if (g === currentGradeFilter) {
-                            if (g === 'all') b.className += 'bg-slate-800 text-white shadow-sm';
-                            if (g === 'grade9') b.className += 'bg-sky-600 text-white shadow-sm';
-                            if (g === 'grade10') b.className += 'bg-emerald-600 text-white shadow-sm';
-                            if (g === 'grade11') b.className += 'bg-indigo-600 text-white shadow-sm';
-                        } else {
-                            if (g === 'all') b.className += 'bg-slate-100 text-slate-700 hover:bg-slate-200';
-                            if (g === 'grade9') b.className += 'bg-sky-50 text-sky-700 border border-sky-200 hover:bg-sky-100';
-                            if (g === 'grade10') b.className += 'bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100';
-                            if (g === 'grade11') b.className += 'bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100';
-                        }
-                    });
+                    return `
+                        <tr data-key="${row.key}" class="hover:bg-sky-50/60 cursor-pointer transition ${isToday ? 'today-highlight' : 'other-day-row'} ${isSelected ? 'selected-highlight' : ''}">
+                            <td class="${padCls} border-l border-slate-200 align-middle ${cellTodayCls} text-slate-900 whitespace-nowrap">
+                                <div class="${dayTextCls}">${row.day}</div>
+                                <div class="${dateTextCls} tabular-nums">${row.date}</div>
+                                ${isToday ? '<span class="inline-block mt-1 px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[11px] font-black shadow-sm">اليوم</span>' : ''}
+                            </td>
+                            <td class="${padCls} border-l border-slate-200 align-middle">${renderCell(row.key, row.grade9, activeCellFlag)}</td>
+                            <td class="${padCls} border-l border-slate-200 align-middle">${renderCell(row.key, row.grade10, activeCellFlag)}</td>
+                            <td class="${padCls} border-l border-slate-200 align-middle">${renderCell(row.key, row.grade11, activeCellFlag)}</td>
+                            <td class="${padCls} align-middle">${renderCell(row.key, row.grade12, activeCellFlag)}</td>
+                        </tr>
+                    `;
+                }).join('');
+            }
 
-                    renderDay(selectedDateKey);
+            const tbody = document.getElementById('exam-tbody');
+            if (tbody) {
+                tbody.addEventListener('click', (e) => {
+                    const tr = e.target.closest('tr[data-key]');
+                    if (!tr) return;
+                    selectedKey = resolveKey(tr.dataset.key);
+                    renderTable();
                 });
-            });
-        });
+            }
+
+            // تشغيل الساعة الرقمية والجدول
+            updateDigitalClock();
+            setInterval(updateDigitalClock, 1000);
+            renderTable();
+            setInterval(renderTable, 60000);
+        })();
     </script>
 </body>
 </html>
