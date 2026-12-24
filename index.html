@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>الجدول الموحد لامتحانات الصفوف التاسع والعاشر والحادي عشر</title>
+    <title>الجدول الموحد لامتحانات الصفوف التاسع والعاشر والحادي عشر والثاني عشر</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -79,7 +79,7 @@
 
             <div class="flex-1 text-center min-w-[240px]">
                 <h1 class="text-lg sm:text-2xl font-black text-[#0f2f54] leading-tight">
-                    الجدول الموحد لامتحانات الصفوف التاسع والعاشر والحادي عشر
+                    الجدول الموحد لامتحانات الصفوف التاسع والعاشر والحادي عشر والثاني عشر
                 </h1>
                 <p class="text-xs sm:text-sm font-bold text-slate-600">
                     الفصل الدراسي الأول - الدور الأول | العام الدراسي 2026 / 2027 م
@@ -107,13 +107,14 @@
 
             <!-- الجدول -->
             <div class="flex-1 overflow-auto min-h-0">
-                    <table class="w-full text-right border-separate border-spacing-0 min-w-[920px]">
+                <table class="w-full text-right border-separate border-spacing-0 min-w-[1100px]">
                     <thead>
                         <tr class="text-white text-sm sm:text-base">
-                            <th class="py-2 px-3 font-black bg-[#0f2f54] border-l border-white/15 w-[15%]">اليوم والتاريخ</th>
-                            <th class="py-2 px-3 font-black bg-sky-700 border-l border-white/15 w-[28.3%]">الصف التاسع</th>
-                            <th class="py-2 px-3 font-black bg-emerald-700 border-l border-white/15 w-[28.3%]">الصف العاشر</th>
-                            <th class="py-2 px-3 font-black bg-indigo-700 w-[28.4%]">الصف الحادي عشر</th>
+                            <th class="py-2 px-3 font-black bg-[#0f2f54] border-l border-white/15 w-[12%]">اليوم والتاريخ</th>
+                            <th class="py-2 px-3 font-black bg-sky-700 border-l border-white/15 w-[22%]">الصف التاسع</th>
+                            <th class="py-2 px-3 font-black bg-emerald-700 border-l border-white/15 w-[22%]">الصف العاشر</th>
+                            <th class="py-2 px-3 font-black bg-indigo-700 border-l border-white/15 w-[22%]">الصف الحادي عشر</th>
+                            <th class="py-2 px-3 font-black bg-rose-700 w-[22%]">الصف الثاني عشر</th>
                         </tr>
                     </thead>
                     <tbody id="exam-tbody" class="divide-y divide-slate-200 text-xs sm:text-sm"></tbody>
@@ -137,7 +138,7 @@
         (function () {
             'use strict';
 
-            // بيانات الجدول الموحد المعتمدة
+            // بيانات الجدول الموحد المعتمدة (تمت إضافة الأيام المشتركة فقط للصف الثاني عشر من الصورة المرفقة)
             const SCHEDULE = [
                 {
                     key: '2026-12-20',
@@ -146,7 +147,8 @@
                     type: 'exam',
                     grade9:  [{ name: 'الرياضيات', start: '08:00 ص', end: '09:30 ص', dur: 'ساعة ونصف', cat: 'math' }],
                     grade10: [{ name: 'الرياضيات', start: '08:00 ص', end: '10:30 ص', dur: 'ساعتان ونصف', cat: 'math' }],
-                    grade11: [{ name: 'الرياضيات الأساسية / المتقدمة', start: '08:00 ص', end: '10:30 ص', dur: 'ساعتان ونصف', cat: 'math' }]
+                    grade11: [{ name: 'الرياضيات الأساسية / المتقدمة', start: '08:00 ص', end: '10:30 ص', dur: 'ساعتان ونصف', cat: 'math' }],
+                    grade12: []
                 },
                 {
                     key: '2026-12-21',
@@ -158,7 +160,8 @@
                     grade11: [
                         { name: 'اللغة الإنجليزية', start: '08:00 ص', end: '10:30 ص', dur: 'ساعتان ونصف', cat: 'lang' },
                         { name: 'التخصصات / الرياضة / الفنون', start: '11:00 ص', end: '01:00 م', dur: 'ساعتان', cat: 'skills' }
-                    ]
+                    ],
+                    grade12: []
                 },
                 {
                     key: '2026-12-22',
@@ -170,7 +173,8 @@
                     grade11: [
                         { name: 'الكيمياء', start: '08:00 ص', end: '10:30 ص', dur: 'ساعتان ونصف', cat: 'science' },
                         { name: 'الجغرافيا الاقتصادية', start: '11:00 ص', end: '01:00 م', dur: 'ساعتان', cat: 'social' }
-                    ]
+                    ],
+                    grade12: []
                 },
                 {
                     key: '2026-12-23',
@@ -182,7 +186,8 @@
                     grade11: [
                         { name: 'التربية الإسلامية', start: '08:00 ص', end: '10:00 ص', dur: 'ساعتان', cat: 'islamic' },
                         { name: 'اللغات', start: '10:30 ص', end: '12:00 م', dur: 'ساعة ونصف', cat: 'lang' }
-                    ]
+                    ],
+                    grade12: []
                 },
                 {
                     key: '2026-12-24',
@@ -191,7 +196,8 @@
                     type: 'exam',
                     grade9:  [{ name: 'اللغة العربية', start: '08:00 ص', end: '10:00 ص', dur: 'ساعتان', cat: 'lang' }],
                     grade10: [{ name: 'اللغة العربية', start: '08:00 ص', end: '11:00 ص', dur: 'ثلاث ساعات', cat: 'lang' }],
-                    grade11: [{ name: 'اللغة العربية', start: '08:00 ص', end: '11:00 ص', dur: 'ثلاث ساعات', cat: 'lang' }]
+                    grade11: [{ name: 'اللغة العربية', start: '08:00 ص', end: '11:00 ص', dur: 'ثلاث ساعات', cat: 'lang' }],
+                    grade12: []
                 },
                 {
                     key: '2026-12-25',
@@ -210,6 +216,10 @@
                     grade11: [
                         { name: 'الفيزياء', start: '08:00 ص', end: '10:30 ص', dur: 'ساعتان ونصف', cat: 'science' },
                         { name: 'التاريخ', start: '11:00 ص', end: '01:00 م', dur: 'ساعتان', cat: 'social' }
+                    ],
+                    grade12: [
+                        { name: 'تقنية المعلومات', start: '08:00 ص', end: '10:00 ص', dur: 'ساعتان', cat: 'skills' },
+                        { name: 'مهارات اللغة الإنجليزية', start: '10:30 ص', end: '01:30 م', dur: 'ثلاث ساعات', cat: 'lang' }
                     ]
                 },
                 {
@@ -222,6 +232,10 @@
                     grade11: [
                         { name: 'الدراسات الاجتماعية - هذا وطني', start: '08:00 ص', end: '10:00 ص', dur: 'ساعتان', cat: 'social' },
                         { name: 'تقنية المعلومات', start: '10:30 ص', end: '12:30 م', dur: 'ساعتان', cat: 'skills' }
+                    ],
+                    grade12: [
+                        { name: 'مواد التخصصات الهندسية والصناعية *', start: '08:00 ص', end: '10:00 ص', dur: 'ساعتان', cat: 'skills' },
+                        { name: 'اللغة الإنجليزية (تخصصات السفر والسياحة وإدارة الأعمال وتقنية المعلومات)', start: '08:00 ص', end: '10:30 ص', dur: 'ساعتان ونصف', cat: 'lang' }
                     ]
                 },
                 {
@@ -231,7 +245,11 @@
                     type: 'exam',
                     grade9:  [{ name: 'الأحياء', start: '08:00 ص', end: '09:30 ص', dur: 'ساعة ونصف', cat: 'science' }],
                     grade10: [{ name: 'الأحياء', start: '08:00 ص', end: '10:00 ص', dur: 'ساعتان', cat: 'science' }],
-                    grade11: [{ name: 'العلوم البيئية', start: '08:00 ص', end: '10:30 ص', dur: 'ساعتان ونصف', cat: 'science' }]
+                    grade11: [{ name: 'العلوم البيئية', start: '08:00 ص', end: '10:30 ص', dur: 'ساعتان ونصف', cat: 'science' }],
+                    grade12: [
+                        { name: 'اللغة الفرنسية / الألمانية / الصينية', start: '08:00 ص', end: '10:00 ص', dur: 'ساعتان', cat: 'lang' },
+                        { name: 'الرياضة المدرسية / الفنون التشكيلية / المهارات الموسيقية', start: '10:30 ص', end: '12:30 م', dur: 'ساعتان', cat: 'skills' }
+                    ]
                 },
                 {
                     key: '2026-12-30',
@@ -243,7 +261,20 @@
                     grade11: [
                         { name: 'الأحياء', start: '08:00 ص', end: '10:30 ص', dur: 'ساعتان ونصف', cat: 'science' },
                         { name: 'مهارات اللغة الإنجليزية', start: '11:00 ص', end: '01:30 م', dur: 'ساعتان ونصف', cat: 'lang' }
-                    ]
+                    ],
+                    grade12: []
+                },
+                {
+                    key: '2026-12-31',
+                    day: 'الخميس',
+                    date: '2026/12/31 م',
+                    type: 'exam',
+                    grade9:  [],
+                    grade10: [],
+                    grade11: [
+                        { name: 'مواد التخصصات الهندسية والصناعية', start: '08:00 ص', end: '10:00 ص', dur: 'ساعتان', cat: 'skills' }
+                    ],
+                    grade12: []
                 }
             ];
 
@@ -256,7 +287,6 @@
                 skills: 'bg-[#4f46e5]'
             };
 
-            // أدوات الوقت
             function getTodayKey() {
                 const now = new Date();
                 const y = now.getFullYear();
@@ -291,7 +321,6 @@
                 return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')} ${p}`;
             }
 
-            // حساب وقت الخروج بعد مرور ثلاثة أرباع الوقت (75% من مدة الامتحان)
             function getExitTimeLabel(startStr, endStr) {
                 const s = toMinutes(startStr);
                 let e = toMinutes(endStr);
@@ -301,7 +330,6 @@
                 return formatMinutes(exitAt);
             }
 
-            // حساب الحالة الزمنية المباشرة لكل مادة
             function getExamStatus(rowKey, startStr, endStr) {
                 const todayKey = resolveKey(getTodayKey());
                 if (rowKey !== todayKey) {
@@ -389,7 +417,6 @@
                 const todayKey = getTodayKey();
                 const visibleSchedule = SCHEDULE.filter(row => row.key >= todayKey);
 
-                // عند انتقال التاريخ، انقل التحديد تلقائيًا إلى أول يوم ظاهر.
                 if (!visibleSchedule.some(row => row.key === selectedKey)) {
                     selectedKey = visibleSchedule[0]?.key || todayKey;
                 }
@@ -402,13 +429,12 @@
                 tbody.innerHTML = visibleSchedule.map(row => {
                     const isToday = row.key === todayKey || (todayKey === '2026-12-26' && row.key === '2026-12-25');
                     const isSelected = row.key === selectedKey && !isToday;
-
                     const isActive = row.key === selectedKey;
 
                     if (row.type === 'weekend') {
                         return `
                             <tr data-key="${row.key}" class="bg-amber-50/90 hover:bg-amber-100/80 cursor-pointer transition ${isToday ? 'today-highlight' : 'other-day-row'} ${isActive && !isToday ? 'selected-highlight' : ''}">
-                                <td colspan="4" class="${isActive ? 'selected-exam px-3 text-base sm:text-lg' : 'compact-exam px-2 text-[11px] sm:text-xs'} text-center font-black text-amber-900">
+                                <td colspan="5" class="${isActive ? 'selected-exam px-3 text-base sm:text-lg' : 'compact-exam px-2 text-[11px] sm:text-xs'} text-center font-black text-amber-900">
                                     ${row.label}
                                     ${isToday ? '<span class="mr-2 px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[11px] sm:text-xs">اليوم</span>' : ''}
                                 </td>
@@ -431,13 +457,13 @@
                             </td>
                             <td class="${padCls} border-l border-slate-200 align-middle">${renderCell(row.key, row.grade9, activeCellFlag)}</td>
                             <td class="${padCls} border-l border-slate-200 align-middle">${renderCell(row.key, row.grade10, activeCellFlag)}</td>
-                            <td class="${padCls} align-middle">${renderCell(row.key, row.grade11, activeCellFlag)}</td>
+                            <td class="${padCls} border-l border-slate-200 align-middle">${renderCell(row.key, row.grade11, activeCellFlag)}</td>
+                            <td class="${padCls} align-middle">${renderCell(row.key, row.grade12, activeCellFlag)}</td>
                         </tr>
                     `;
                 }).join('');
             }
 
-            // تشغيل البرنامج
             const tbody = document.getElementById('exam-tbody');
             if (tbody) {
                 tbody.addEventListener('click', (e) => {
