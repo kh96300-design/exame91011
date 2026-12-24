@@ -51,6 +51,17 @@
         tbody tr.selected-highlight td {
             border-color: rgba(129, 140, 248, 0.55);
         }
+        @keyframes blink-colon {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.25; }
+        }
+        .colon-blink {
+            animation: blink-colon 1s infinite ease-in-out;
+        }
+        .clock-card {
+            background: linear-gradient(135deg, #0f2f54 0%, #0284c7 52%, #059669 100%);
+            box-shadow: 0 8px 20px -6px rgba(2, 132, 199, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+        }
         @page {
             size: landscape;
             margin: 5mm;
@@ -86,7 +97,24 @@
                 </p>
             </div>
 
-            <div class="hidden sm:block w-36 shrink-0"></div>
+            <!-- الساعة الرقمية المبهجة -->
+            <div class="clock-card rounded-2xl px-4 py-2 text-white shrink-0 flex flex-col items-center justify-center min-w-[170px] sm:min-w-[195px] border border-white/25 mx-auto sm:mx-0">
+                <div class="flex items-center gap-1.5 text-[10px] sm:text-[11px] font-bold text-sky-100/95 leading-none mb-1">
+                    <span class="w-2 h-2 rounded-full bg-emerald-300 animate-pulse shadow-[0_0_8px_#6ee7b7]"></span>
+                    <span id="clock-greeting">صباحكم توفيق ونجاح</span>
+                </div>
+                <div class="flex items-baseline gap-1 font-black tracking-wider tabular-nums leading-none" dir="ltr">
+                    <span id="clock-hours" class="text-2xl sm:text-3xl drop-shadow">00</span>
+                    <span class="text-xl sm:text-2xl text-amber-300 colon-blink">:</span>
+                    <span id="clock-minutes" class="text-2xl sm:text-3xl drop-shadow">00</span>
+                    <span class="text-xl sm:text-2xl text-amber-300 colon-blink">:</span>
+                    <span id="clock-seconds" class="text-lg sm:text-xl text-emerald-200 drop-shadow">00</span>
+                    <span id="clock-period" class="text-[11px] sm:text-xs font-extrabold bg-white/20 backdrop-blur-sm px-1.5 py-0.5 rounded-md mr-1 text-amber-200">ص</span>
+                </div>
+                <div id="clock-date" class="text-[10px] sm:text-[11px] font-bold text-sky-50/90 mt-1 leading-none">
+                    —
+                </div>
+            </div>
         </div>
     </header>
 
@@ -287,6 +315,39 @@
                 skills: 'bg-[#4f46e5]'
             };
 
+            // تحديث الساعة الرقمية المبهجة كل ثانية
+            function updateDigitalClock() {
+                const now = new Date();
+                let hours = now.getHours();
+                const minutes = String(now.getMinutes()).padStart(2, '0');
+                const seconds = String(now.getSeconds()).padStart(2, '0');
+                const period = hours >= 12 ? 'م' : 'ص';
+                const greeting = hours < 12 ? 'صباحكم توفيق ونجاح' : 'مساؤكم خير وبركة';
+                hours = hours % 12 || 12;
+
+                const hEl = document.getElementById('clock-hours');
+                const mEl = document.getElementById('clock-minutes');
+                const sEl = document.getElementById('clock-seconds');
+                const pEl = document.getElementById('clock-period');
+                const gEl = document.getElementById('clock-greeting');
+                const dEl = document.getElementById('clock-date');
+
+                if (hEl) hEl.textContent = String(hours).padStart(2, '0');
+                if (mEl) mEl.textContent = minutes;
+                if (sEl) sEl.textContent = seconds;
+                if (pEl) pEl.textContent = period;
+                if (gEl) gEl.textContent = greeting;
+
+                if (dEl) {
+                    const days = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+                    const dayName = days[now.getDay()];
+                    const y = now.getFullYear();
+                    const m = String(now.getMonth() + 1).padStart(2, '0');
+                    const d = String(now.getDate()).padStart(2, '0');
+                    dEl.textContent = `${dayName} — ${y}/${m}/${d} م`;
+                }
+            }
+
             function getTodayKey() {
                 const now = new Date();
                 const y = now.getFullYear();
@@ -474,6 +535,9 @@
                 });
             }
 
+            // تشغيل الساعة الرقمية والجدول
+            updateDigitalClock();
+            setInterval(updateDigitalClock, 1000);
             renderTable();
             setInterval(renderTable, 60000);
         })();
