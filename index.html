@@ -391,6 +391,54 @@
                 return formatMinutes(exitAt);
             }
 
+            function getCountdownText(rowKey, startStr, endStr) {
+                const dateMatch = String(rowKey).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+                const startMinutes = toMinutes(startStr);
+                let endMinutes = toMinutes(endStr);
+                if (!dateMatch || startMinutes === null || endMinutes === null) return '';
+
+                const year = Number(dateMatch[1]);
+                const month = Number(dateMatch[2]) - 1;
+                const day = Number(dateMatch[3]);
+                let startHour = Math.floor(startMinutes / 60);
+                const startMinute = startMinutes % 60;
+                let endHour = Math.floor(endMinutes / 60);
+                const endMinute = endMinutes % 60;
+
+                if (endMinutes < startMinutes) endMinutes += 1440;
+                if (endHour < startHour && endMinutes >= 1440) endHour += 24;
+
+                const startTime = new Date(year, month, day, startHour, startMinute, 0, 0);
+                const endTime = new Date(year, month, day, endHour > 23 ? endHour - 24 : endHour, endMinute, 0, 0);
+                if (endHour > 23) endTime.setDate(endTime.getDate() + 1);
+
+                const now = new Date();
+                let remaining;
+                let prefix;
+
+                if (now < startTime) {
+                    remaining = startTime.getTime() - now.getTime();
+                    prefix = 'متبقي للبداية';
+                } else if (now < endTime) {
+                    remaining = endTime.getTime() - now.getTime();
+                    prefix = 'متبقي للانتهاء';
+                } else {
+                    return '<span class="text-slate-500">انتهى الاختبار</span>';
+                }
+
+                const totalSeconds = Math.max(0, Math.floor(remaining / 1000));
+                const hours = String(Math.floor(totalSeconds / 3600)).padStart(2, '0');
+                const minutes = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, '0');
+                const seconds = String(totalSeconds % 60).padStart(2, '0');
+                return `<span class="text-sky-950">${prefix}: </span><span dir="ltr" class="font-black">${hours}:${minutes}:${seconds}</span>`;
+            }
+
+            function updateCountdownClocks() {
+                document.querySelectorAll('[data-exam-countdown]').forEach(el => {
+                    el.innerHTML = getCountdownText(el.dataset.examKey, el.dataset.start, el.dataset.end);
+                });
+            }
+
             function getExamStatus(rowKey, startStr, endStr) {
                 const todayKey = resolveKey(getTodayKey());
                 if (rowKey !== todayKey) {
@@ -459,6 +507,9 @@
                                         ${sub.start} - <span class="${endClass}">${sub.end}</span> (${sub.dur})
                                     </div>
                                     ${exitLabel ? `<div class="${exitCls}">خروج مسموح بعد 75%: ${exitLabel}</div>` : ''}
+                                    <div class="${isToday ? 'text-xs sm:text-[13px]' : 'text-[10px] sm:text-[11px]'} mt-0.5 font-extrabold text-sky-900 tabular-nums" data-exam-countdown data-exam-key="${rowKey}" data-start="${sub.start}" data-end="${sub.end}">
+                                        ${getCountdownText(rowKey, sub.start, sub.end)}
+                                    </div>
                                     ${progress}
                                 </div>
                             </div>
@@ -539,6 +590,8 @@
             updateDigitalClock();
             setInterval(updateDigitalClock, 1000);
             renderTable();
+            updateCountdownClocks();
+            setInterval(updateCountdownClocks, 1000);
             setInterval(renderTable, 60000);
         })();
     </script>
