@@ -540,7 +540,7 @@
                 }
                 if (nowMin >= exitAt && nowMin <= e) {
                     const pct = Math.min(100, Math.max(75, Math.round(((nowMin - s) / (e - s)) * 100)));
-                    return { label: 'خروج مسموح', cls: 'bg-amber-100 text-amber-900 border-amber-300', pct, canExit: true };
+                    return { label: 'الخروج مسموح بعد 75%', cls: 'bg-amber-100 text-amber-900 border-amber-300', pct, canExit: true };
                 }
                 return { label: 'انتهى', cls: 'bg-slate-100 text-slate-500 border-slate-200', pct: null, canExit: false };
             }
@@ -581,7 +581,7 @@
                                     <div class="${timeCls}">
                                         ${sub.start} - <span class="${endClass}">${sub.end}</span> (${sub.dur})
                                     </div>
-                                    ${exitLabel ? `<div class="${exitCls}">خروج مسموح بعد 75%: ${exitLabel}</div>` : ''}
+                                    ${exitLabel ? `<div class="${exitCls}">وقت الخروج: ${exitLabel}</div>` : ''}
                                     <div class="${isToday ? 'text-xs sm:text-[13px]' : 'text-[10px] sm:text-[11px]'} mt-0.5 font-extrabold text-sky-900 tabular-nums" data-exam-countdown data-exam-key="${rowKey}" data-start="${sub.start}" data-end="${sub.end}">
                                         ${getCountdownText(rowKey, sub.start, sub.end)}
                                     </div>
