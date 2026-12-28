@@ -99,23 +99,23 @@
             white-space: nowrap;
         }
         .daily-weather-viewport {
+            flex: 1 1 auto;
             min-width: 0;
-            overflow: hidden;
+            overflow: visible;
         }
         .weather-track {
             display: flex;
-            width: max-content;
-            direction: ltr;
-            animation: weather-scroll 42s linear infinite;
+            width: 100%;
+            direction: rtl;
         }
         .weather-group {
             display: flex;
-            flex: none;
+            flex: 1 1 auto;
+            flex-wrap: wrap;
             align-items: center;
             gap: 0.65rem;
-            padding-inline-start: 1.25rem;
+            width: 100%;
             direction: rtl;
-            white-space: nowrap;
         }
         .weather-item {
             display: inline-flex;
@@ -128,17 +128,16 @@
             font-size: 0.8rem;
             font-weight: 700;
         }
-        .daily-weather-ticker:hover .weather-track,
-        .daily-weather-ticker:focus-within .weather-track {
-            animation-play-state: paused;
-        }
-        @keyframes weather-scroll {
-            from { transform: translateX(0); }
-            to { transform: translateX(-50%); }
-        }
-        @media (prefers-reduced-motion: reduce) {
-            .weather-track {
-                animation: none;
+        @media (max-width: 640px) {
+            .daily-weather-ticker {
+                flex-wrap: wrap;
+                gap: 0.35rem 0.6rem;
+            }
+            .daily-weather-source {
+                margin-inline-start: auto;
+            }
+            .daily-weather-viewport {
+                flex-basis: 100%;
             }
         }
         @page {
@@ -654,31 +653,27 @@
                 const track = document.getElementById('daily-weather-track');
                 if (!track) return;
 
-                const groups = [false, true].map(isDuplicate => {
-                    const group = document.createElement('div');
-                    group.className = 'weather-group';
-                    group.setAttribute('role', 'list');
-                    if (isDuplicate) group.setAttribute('aria-hidden', 'true');
+                const group = document.createElement('div');
+                group.className = 'weather-group';
+                group.setAttribute('role', 'list');
 
-                    entries.forEach(entry => {
-                        const item = document.createElement('span');
-                        item.className = 'weather-item';
-                        item.setAttribute('role', 'listitem');
+                entries.forEach(entry => {
+                    const item = document.createElement('span');
+                    item.className = 'weather-item';
+                    item.setAttribute('role', 'listitem');
 
-                        if (entry.loading) {
-                            item.textContent = `${entry.place.name}: جارٍ التحميل`;
-                        } else if (entry.error) {
-                            item.textContent = `${entry.place.name}: غير متاح`;
-                        } else {
-                            const formatTemp = value => Math.round(value).toLocaleString('ar-OM');
-                            item.textContent = `${entry.place.name} — العظمى ${formatTemp(entry.maximum)}°م، الصغرى ${formatTemp(entry.minimum)}°م`;
-                        }
-                        group.append(item);
-                    });
-                    return group;
+                    if (entry.loading) {
+                        item.textContent = `${entry.place.name}: جارٍ التحميل`;
+                    } else if (entry.error) {
+                        item.textContent = `${entry.place.name}: غير متاح`;
+                    } else {
+                        const formatTemp = value => Math.round(value).toLocaleString('ar-OM');
+                        item.textContent = `${entry.place.name} — العظمى ${formatTemp(entry.maximum)}°م، الصغرى ${formatTemp(entry.minimum)}°م`;
+                    }
+                    group.append(item);
                 });
 
-                track.replaceChildren(...groups);
+                track.replaceChildren(group);
             }
 
             async function updateDailyWeather() {
