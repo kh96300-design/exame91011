@@ -62,6 +62,18 @@
             background: linear-gradient(135deg, #0f2f54 0%, #0284c7 52%, #059669 100%);
             box-shadow: 0 8px 20px -6px rgba(2, 132, 199, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
         }
+        header img[alt="رمز الاستجابة السريعة"] {
+            order: -1;
+            width: 5rem;
+            height: 5rem;
+            flex-shrink: 0;
+        }
+        @media (min-width: 640px) {
+            header img[alt="رمز الاستجابة السريعة"] {
+                width: 7rem;
+                height: 7rem;
+            }
+        }
         @page {
             size: landscape;
             margin: 5mm;
