@@ -74,6 +74,73 @@
                 height: 7rem;
             }
         }
+        .daily-weather-ticker {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex: 0 0 auto;
+            min-height: 3rem;
+            padding: 0.5rem 0.85rem;
+            overflow: hidden;
+            border-radius: 1rem;
+            color: white;
+            background: linear-gradient(110deg, #0f2f54, #0369a1 55%, #059669);
+            box-shadow: 0 4px 12px rgba(15, 47, 84, 0.18);
+        }
+        .daily-weather-label {
+            flex: none;
+            white-space: nowrap;
+            font-weight: 900;
+        }
+        .daily-weather-source {
+            flex: none;
+            color: #e0f2fe;
+            font-size: 0.65rem;
+            white-space: nowrap;
+        }
+        .daily-weather-viewport {
+            min-width: 0;
+            overflow: hidden;
+        }
+        .weather-track {
+            display: flex;
+            width: max-content;
+            direction: ltr;
+            animation: weather-scroll 42s linear infinite;
+        }
+        .weather-group {
+            display: flex;
+            flex: none;
+            align-items: center;
+            gap: 0.65rem;
+            padding-inline-start: 1.25rem;
+            direction: rtl;
+            white-space: nowrap;
+        }
+        .weather-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.25rem 0.65rem;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.13);
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+        .daily-weather-ticker:hover .weather-track,
+        .daily-weather-ticker:focus-within .weather-track {
+            animation-play-state: paused;
+        }
+        @keyframes weather-scroll {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .weather-track {
+                animation: none;
+            }
+        }
         @page {
             size: landscape;
             margin: 5mm;
@@ -171,11 +238,27 @@
             </div>
 
         </section>
+        <aside class="daily-weather-ticker" aria-label="درجات الحرارة اليومية">
+            <span class="daily-weather-label">طقس اليوم</span>
+            <div class="daily-weather-viewport">
+                <div id="daily-weather-track" class="weather-track"></div>
+            </div>
+            <a class="daily-weather-source" href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">المصدر: Open-Meteo</a>
+            <span id="daily-weather-status" class="sr-only" aria-live="polite"></span>
+        </aside>
     </main>
 
     <script>
         (function () {
             'use strict';
+
+            const WEATHER_LOCATIONS = [
+                { name: 'العوابي', latitude: 23.303, longitude: 57.524 },
+                { name: 'الرستاق', latitude: 23.391, longitude: 57.424 },
+                { name: 'جبل شمس', latitude: 23.236, longitude: 57.264 },
+                { name: 'الجبل الأخضر', latitude: 23.075, longitude: 57.666 },
+                { name: 'مسقط', latitude: 23.588, longitude: 58.383 },
+            ];
 
             // بيانات الجدول الموحد المعتمدة
             const SCHEDULE = [
@@ -567,6 +650,83 @@
                 }).join('');
             }
 
+            function renderDailyWeather(entries) {
+                const track = document.getElementById('daily-weather-track');
+                if (!track) return;
+
+                const groups = [false, true].map(isDuplicate => {
+                    const group = document.createElement('div');
+                    group.className = 'weather-group';
+                    group.setAttribute('role', 'list');
+                    if (isDuplicate) group.setAttribute('aria-hidden', 'true');
+
+                    entries.forEach(entry => {
+                        const item = document.createElement('span');
+                        item.className = 'weather-item';
+                        item.setAttribute('role', 'listitem');
+
+                        if (entry.loading) {
+                            item.textContent = `${entry.place.name}: جارٍ التحميل`;
+                        } else if (entry.error) {
+                            item.textContent = `${entry.place.name}: غير متاح`;
+                        } else {
+                            const formatTemp = value => Math.round(value).toLocaleString('ar-OM');
+                            item.textContent = `${entry.place.name} — العظمى ${formatTemp(entry.maximum)}°م، الصغرى ${formatTemp(entry.minimum)}°م`;
+                        }
+                        group.append(item);
+                    });
+                    return group;
+                });
+
+                track.replaceChildren(...groups);
+            }
+
+            async function updateDailyWeather() {
+                const params = new URLSearchParams({
+                    latitude: WEATHER_LOCATIONS.map(place => place.latitude).join(','),
+                    longitude: WEATHER_LOCATIONS.map(place => place.longitude).join(','),
+                    daily: 'temperature_2m_max,temperature_2m_min',
+                    timezone: 'Asia/Muscat',
+                    forecast_days: '1',
+                });
+
+                try {
+                    const response = await fetch(`https://api.open-meteo.com/v1/forecast?${params}`);
+                    if (!response.ok) throw new Error(`Weather request failed with status ${response.status}`);
+
+                    const payload = await response.json();
+                    const forecasts = Array.isArray(payload) ? payload : [payload];
+                    if (forecasts.length !== WEATHER_LOCATIONS.length) {
+                        throw new Error('Weather response did not include all requested locations');
+                    }
+
+                    const entries = WEATHER_LOCATIONS.map((place, index) => {
+                        const daily = forecasts[index]?.daily;
+                        const maximum = daily?.temperature_2m_max?.[0];
+                        const minimum = daily?.temperature_2m_min?.[0];
+                        if (!Number.isFinite(maximum) || !Number.isFinite(minimum)) {
+                            console.error(`Daily temperatures are missing for ${place.name}`);
+                            return { place, error: true };
+                        }
+                        return { place, maximum, minimum };
+                    });
+                    renderDailyWeather(entries);
+                    const status = document.getElementById('daily-weather-status');
+                    if (status) {
+                        status.textContent = entries.some(entry => entry.error)
+                            ? 'تم تحديث درجات الحرارة، لكن بعض المواقع غير متاحة.'
+                            : 'تم تحديث درجات الحرارة اليومية.';
+                    }
+                } catch (error) {
+                    console.error('Unable to load daily temperatures:', error);
+                    renderDailyWeather(WEATHER_LOCATIONS.map(place => ({ place, error: true })));
+                    const status = document.getElementById('daily-weather-status');
+                    if (status) status.textContent = 'تعذر تحميل درجات الحرارة اليومية.';
+                }
+            }
+
+            renderDailyWeather(WEATHER_LOCATIONS.map(place => ({ place, loading: true })));
+
             const tbody = document.getElementById('exam-tbody');
             if (tbody) {
                 tbody.addEventListener('click', (e) => {
@@ -581,6 +741,8 @@
             updateDigitalClock();
             setInterval(updateDigitalClock, 1000);
             renderTable();
+            updateDailyWeather();
+            setInterval(updateDailyWeather, 30 * 60 * 1000);
             updateCountdownClocks();
             setInterval(updateCountdownClocks, 1000);
             setInterval(renderTable, 60000);
