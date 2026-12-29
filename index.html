@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>الجدول الموحد لامتحانات الصفوف التاسع والعاشر والحادي عشر</title>
+    <title>الجدول الموحد لامتحانات الصفوف التاسع والعاشر والحادي عشر والثاني عشر</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -168,7 +168,7 @@
 
             <div class="flex-1 text-center min-w-[240px]">
                 <h1 class="text-lg sm:text-2xl font-black text-[#0f2f54] leading-tight">
-                    الجدول الموحد لامتحانات الصفوف التاسع والعاشر والحادي عشر
+                    الجدول الموحد لامتحانات الصفوف التاسع والعاشر والحادي عشر والثاني عشر
                 </h1>
                 <p class="text-xs sm:text-sm font-bold text-slate-600">
                     الفصل الدراسي الأول - الدور الأول | العام الدراسي 2026 / 2027 م
@@ -223,13 +223,14 @@
 
             <!-- الجدول -->
             <div class="flex-1 overflow-auto min-h-0">
-                <table class="w-full text-right border-separate border-spacing-0 min-w-[900px]">
+                <table class="w-full text-right border-separate border-spacing-0 min-w-[1200px]">
                     <thead>
                         <tr class="text-white text-sm sm:text-base">
                             <th class="py-2 px-3 font-black bg-[#0f2f54] border-l border-white/15 w-[16%]">اليوم والتاريخ</th>
-                            <th class="py-2 px-3 font-black bg-sky-700 border-l border-white/15 w-[28%]">الصف التاسع</th>
-                            <th class="py-2 px-3 font-black bg-emerald-700 border-l border-white/15 w-[28%]">الصف العاشر</th>
-                            <th class="py-2 px-3 font-black bg-indigo-700 w-[28%]">الصف الحادي عشر</th>
+                            <th class="py-2 px-3 font-black bg-sky-700 border-l border-white/15 w-[21%]">الصف التاسع</th>
+                            <th class="py-2 px-3 font-black bg-emerald-700 border-l border-white/15 w-[21%]">الصف العاشر</th>
+                            <th class="py-2 px-3 font-black bg-indigo-700 border-l border-white/15 w-[21%]">الصف الحادي عشر</th>
+                            <th class="py-2 px-3 font-black bg-violet-700 w-[21%]">الصف الثاني عشر</th>
                         </tr>
                     </thead>
                     <tbody id="exam-tbody" class="divide-y divide-slate-200 text-xs sm:text-sm"></tbody>
@@ -354,6 +355,7 @@
                     grade9:  [{ name: 'الأحياء', start: '08:00 ص', end: '09:30 ص', dur: 'ساعة ونصف', cat: 'science' }],
                     grade10: [{ name: 'الأحياء', start: '08:00 ص', end: '10:00 ص', dur: 'ساعتان', cat: 'science' }],
                     grade11: [{ name: 'العلوم البيئية', start: '08:00 ص', end: '10:30 ص', dur: 'ساعتان ونصف', cat: 'science' }],
+                    grade12: [{ name: 'الرياضة المدرسية<br>الفنون التشكيلية<br>المهارات الموسيقية', start: '10:30 ص', end: '12:30 م', dur: 'ساعتان', cat: 'skills' }],
                 },
                 {
                     key: '2026-12-30',
@@ -620,7 +622,7 @@
                     if (row.type === 'weekend') {
                         return `
                             <tr data-key="${row.key}" class="bg-amber-50/90 hover:bg-amber-100/80 cursor-pointer transition ${isToday ? 'today-highlight' : 'other-day-row'} ${isActive && !isToday ? 'selected-highlight' : ''}">
-                                <td colspan="4" class="${isActive ? 'selected-exam px-3 text-base sm:text-lg' : 'compact-exam px-2 text-[11px] sm:text-xs'} text-center font-black text-amber-900">
+                                <td colspan="5" class="${isActive ? 'selected-exam px-3 text-base sm:text-lg' : 'compact-exam px-2 text-[11px] sm:text-xs'} text-center font-black text-amber-900">
                                     ${row.label}
                                     ${isToday ? '<span class="mr-2 px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[11px] sm:text-xs">اليوم</span>' : ''}
                                 </td>
@@ -643,7 +645,8 @@
                             </td>
                             <td class="${padCls} border-l border-slate-200 align-middle">${renderCell(row.key, row.grade9, activeCellFlag)}</td>
                             <td class="${padCls} border-l border-slate-200 align-middle">${renderCell(row.key, row.grade10, activeCellFlag)}</td>
-                            <td class="${padCls} align-middle">${renderCell(row.key, row.grade11, activeCellFlag)}</td>
+                            <td class="${padCls} border-l border-slate-200 align-middle">${renderCell(row.key, row.grade11, activeCellFlag)}</td>
+                            <td class="${padCls} align-middle">${renderCell(row.key, row.grade12, activeCellFlag)}</td>
                         </tr>
                     `;
                 }).join('');
