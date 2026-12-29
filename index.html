@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>الجدول الموحد لامتحانات الصفوف التاسع والعاشر والحادي عشر</title>
+    <title>الجدول الموحد لامتحانات الصفوف من التاسع إلى الثاني عشر</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -140,6 +140,43 @@
                 flex-basis: 100%;
             }
         }
+        @media (max-width: 639px) {
+            .exam-table thead {
+                display: none;
+            }
+            .exam-table,
+            .exam-table tbody {
+                display: block;
+                width: 100%;
+            }
+            .exam-table tbody tr {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                width: 100%;
+            }
+            .exam-table tbody td {
+                min-width: 0;
+                overflow-wrap: anywhere;
+            }
+            .exam-table tbody td:first-child,
+            .exam-table tbody td[colspan] {
+                grid-column: 1 / -1;
+            }
+            .exam-table tbody td[data-grade]::before {
+                content: attr(data-grade);
+                display: block;
+                margin-bottom: 0.3rem;
+                color: #334155;
+                font-size: 0.65rem;
+                font-weight: 900;
+            }
+            .exam-table .exam-entry {
+                flex-direction: column;
+            }
+            .exam-table .exam-entry > span:last-child {
+                align-self: flex-start;
+            }
+        }
         @page {
             size: landscape;
             margin: 5mm;
@@ -168,7 +205,7 @@
 
             <div class="flex-1 text-center min-w-[240px]">
                 <h1 class="text-lg sm:text-2xl font-black text-[#0f2f54] leading-tight">
-                    الجدول الموحد لامتحانات الصفوف التاسع والعاشر والحادي عشر
+                    الجدول الموحد لامتحانات الصفوف من التاسع إلى الثاني عشر
                 </h1>
                 <p class="text-xs sm:text-sm font-bold text-slate-600">
                     الفصل الدراسي الأول - الدور الأول | العام الدراسي 2026 / 2027 م
@@ -223,14 +260,14 @@
 
             <!-- الجدول -->
             <div class="flex-1 overflow-auto min-h-0">
-                <table class="w-full text-right border-separate border-spacing-0 min-w-[1100px]">
+                <table class="exam-table w-full table-fixed text-right border-separate border-spacing-0 min-w-0">
                     <thead>
                         <tr class="text-white text-sm sm:text-base">
-                            <th class="py-2 px-3 font-black bg-[#0f2f54] border-l border-white/15 w-[16%]">اليوم والتاريخ</th>
-                            <th class="py-2 px-3 font-black bg-sky-700 border-l border-white/15 w-[21%]">الصف التاسع</th>
-                            <th class="py-2 px-3 font-black bg-emerald-700 border-l border-white/15 w-[21%]">الصف العاشر</th>
-                            <th class="py-2 px-3 font-black bg-indigo-700 border-l border-white/15 w-[21%]">الصف الحادي عشر</th>
-                            <th class="py-2 px-3 font-black bg-purple-700 w-[21%]">الصف الثاني عشر</th>
+                            <th class="py-2 px-2 sm:px-3 font-black bg-[#0f2f54] border-l border-white/15 w-[18%]">اليوم والتاريخ</th>
+                            <th class="py-2 px-2 sm:px-3 font-black bg-sky-700 border-l border-white/15 w-[20.5%]">الصف التاسع</th>
+                            <th class="py-2 px-2 sm:px-3 font-black bg-emerald-700 border-l border-white/15 w-[20.5%]">الصف العاشر</th>
+                            <th class="py-2 px-2 sm:px-3 font-black bg-indigo-700 border-l border-white/15 w-[20.5%]">الصف الحادي عشر</th>
+                            <th class="py-2 px-2 sm:px-3 font-black bg-purple-700 w-[20.5%]">الصف الثاني عشر</th>
                         </tr>
                     </thead>
                     <tbody id="exam-tbody" class="divide-y divide-slate-200 text-xs sm:text-sm"></tbody>
@@ -578,7 +615,7 @@
                         ? `<div class="w-full h-1.5 rounded-full bg-slate-200 overflow-hidden mt-1"><div class="h-full ${st.canExit ? 'bg-amber-500' : 'bg-emerald-600'} rounded-full" style="width:${st.pct}%"></div></div>`
                         : '';
                     return `
-                        <div class="flex items-start justify-between gap-1.5 leading-snug">
+                        <div class="exam-entry flex items-start justify-between gap-1.5 leading-snug">
                             <div class="flex items-start gap-1.5 min-w-0">
                                 <span class="${dotCls} rounded-full ${CAT_COLORS[sub.cat] || 'bg-slate-400'} shrink-0"></span>
                                 <div class="min-w-0">
@@ -642,15 +679,15 @@
 
                     return `
                         <tr data-key="${row.key}" class="hover:bg-sky-50/60 cursor-pointer transition ${isToday ? 'today-highlight' : 'other-day-row'} ${isSelected ? 'selected-highlight' : ''}">
-                            <td class="${padCls} border-l border-slate-200 align-middle ${cellTodayCls} text-slate-900 whitespace-nowrap">
+                            <td class="${padCls} border-l border-slate-200 align-middle ${cellTodayCls} text-slate-900">
                                 <div class="${dayTextCls}">${row.day}</div>
                                 <div class="${dateTextCls} tabular-nums">${row.date}</div>
                                 ${isToday ? '<span class="inline-block mt-1 px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[11px] font-black shadow-sm">اليوم</span>' : ''}
                             </td>
-                            <td class="${padCls} border-l border-slate-200 align-middle">${renderCell(row.key, row.grade9, activeCellFlag)}</td>
-                            <td class="${padCls} border-l border-slate-200 align-middle">${renderCell(row.key, row.grade10, activeCellFlag)}</td>
-                            <td class="${padCls} border-l border-slate-200 align-middle">${renderCell(row.key, row.grade11, activeCellFlag)}</td>
-                            <td class="${padCls} align-middle">${renderCell(row.key, row.grade12, activeCellFlag)}</td>
+                            <td data-grade="الصف التاسع" class="${padCls} border-l border-slate-200 align-middle">${renderCell(row.key, row.grade9, activeCellFlag)}</td>
+                            <td data-grade="الصف العاشر" class="${padCls} border-l border-slate-200 align-middle">${renderCell(row.key, row.grade10, activeCellFlag)}</td>
+                            <td data-grade="الصف الحادي عشر" class="${padCls} border-l border-slate-200 align-middle">${renderCell(row.key, row.grade11, activeCellFlag)}</td>
+                            <td data-grade="الصف الثاني عشر" class="${padCls} align-middle">${renderCell(row.key, row.grade12, activeCellFlag)}</td>
                         </tr>
                     `;
                 }).join('');
