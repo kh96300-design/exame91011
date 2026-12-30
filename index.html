@@ -42,6 +42,22 @@
         .schedule-panel[hidden] {
             display: none;
         }
+        @media (max-width: 1023px) {
+            body {
+                height: auto;
+                min-height: 100vh;
+                overflow: auto;
+            }
+            .dashboard-grid {
+                flex: initial;
+            }
+            .schedule-column {
+                min-height: 75vh;
+            }
+            #today-dashboard {
+                min-height: 55vh;
+            }
+        }
         .compact-exam {
             padding-block: 0.18rem;
         }
@@ -261,24 +277,6 @@
             </div>
 
             <div class="flex items-center justify-center gap-2 shrink-0 mx-auto sm:mx-0">
-                <!-- الساعة الرقمية المبهجة -->
-                <div class="clock-card rounded-2xl px-4 py-2 text-white shrink-0 flex flex-col items-center justify-center min-w-[170px] sm:min-w-[195px] border border-white/25">
-                    <div class="flex items-center gap-1.5 text-[10px] sm:text-[11px] font-bold text-sky-100/95 leading-none mb-1">
-                        <span class="w-2 h-2 rounded-full bg-emerald-300 animate-pulse shadow-[0_0_8px_#6ee7b7]"></span>
-                        <span id="clock-greeting">صباحكم توفيق ونجاح</span>
-                    </div>
-                    <div class="flex items-baseline gap-1 font-black tracking-wider tabular-nums leading-none" dir="ltr">
-                        <span id="clock-hours" class="text-2xl sm:text-3xl drop-shadow">00</span>
-                        <span class="text-xl sm:text-2xl text-amber-300 colon-blink">:</span>
-                        <span id="clock-minutes" class="text-2xl sm:text-3xl drop-shadow">00</span>
-                        <span class="text-xl sm:text-2xl text-amber-300 colon-blink">:</span>
-                        <span id="clock-seconds" class="text-lg sm:text-xl text-emerald-200 drop-shadow">00</span>
-                        <span id="clock-period" class="text-[11px] sm:text-xs font-extrabold bg-white/20 backdrop-blur-sm px-1.5 py-0.5 rounded-md mr-1 text-amber-200">ص</span>
-                    </div>
-                    <div id="clock-date" class="text-[10px] sm:text-[11px] font-bold text-sky-50/90 mt-1 leading-none">
-                        —
-                    </div>
-                </div>
                 <img src="data:image/png;base64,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" alt="رمز الاستجابة السريعة" class="w-16 h-16 sm:w-[76px] sm:h-[76px] object-contain rounded-lg bg-white p-1 shadow-sm">
             </div>
         </div>
@@ -286,6 +284,8 @@
 
     <!-- المحتوى الرئيسي: جداول الامتحانات -->
     <main class="w-full px-2 sm:px-3 py-2 flex-1 min-h-0 flex flex-col">
+        <div class="dashboard-grid grid grid-cols-1 lg:grid-cols-2 gap-3 flex-1 min-h-0">
+        <div class="schedule-column min-w-0 min-h-0 flex flex-col">
         <div class="mb-2 flex flex-wrap items-center gap-2 shrink-0" aria-label="اختيار جدول الامتحانات">
             <span class="text-xs sm:text-sm font-black text-slate-700">عرض الجدول:</span>
             <button type="button" data-schedule-view="unified" aria-controls="unified-schedule" aria-pressed="true" class="rounded-xl px-3 py-1.5 text-xs sm:text-sm font-black transition bg-[#0f2f54] text-white shadow-sm">
@@ -347,6 +347,37 @@
                 يطبق هذا الجدول على المواد المشتركة لطلبة دبلوم التعليم المهني والتقني.
             </p>
         </section>
+        </div>
+        <section id="today-dashboard" class="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden min-w-0 min-h-0 flex flex-col" aria-label="اليوم والوقت واختبارات اليوم">
+            <div class="px-4 py-3 bg-gradient-to-l from-[#0f2f54] via-[#164273] to-sky-800 text-white shrink-0">
+                <h2 class="text-base sm:text-lg font-black">اليوم والوقت الحالي</h2>
+            </div>
+            <div class="p-3 sm:p-5 flex flex-col gap-3 flex-1 min-h-0">
+                <div class="clock-card rounded-2xl px-4 py-5 sm:py-7 text-white flex flex-col items-center justify-center border border-white/25">
+                    <div class="flex items-center gap-1.5 text-xs sm:text-sm font-bold text-sky-100/95 leading-none mb-3">
+                        <span class="w-2 h-2 rounded-full bg-emerald-300 animate-pulse shadow-[0_0_8px_#6ee7b7]"></span>
+                        <span id="clock-greeting">صباحكم توفيق ونجاح</span>
+                    </div>
+                    <div class="flex items-baseline gap-1 font-black tracking-wider tabular-nums leading-none" dir="ltr">
+                        <span id="clock-hours" class="text-4xl sm:text-5xl drop-shadow">00</span>
+                        <span class="text-3xl sm:text-4xl text-amber-300 colon-blink">:</span>
+                        <span id="clock-minutes" class="text-4xl sm:text-5xl drop-shadow">00</span>
+                        <span class="text-3xl sm:text-4xl text-amber-300 colon-blink">:</span>
+                        <span id="clock-seconds" class="text-2xl sm:text-3xl text-emerald-200 drop-shadow">00</span>
+                        <span id="clock-period" class="text-sm font-extrabold bg-white/20 backdrop-blur-sm px-1.5 py-0.5 rounded-md mr-1 text-amber-200">ص</span>
+                    </div>
+                    <div id="clock-date" class="text-sm sm:text-base font-bold text-sky-50/90 mt-3">—</div>
+                </div>
+                <div class="flex-1 min-h-0 flex flex-col rounded-2xl border border-slate-200 overflow-hidden">
+                    <div class="px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2">
+                        <h3 class="font-black text-[#0f2f54]">اختبارات اليوم</h3>
+                        <span id="today-exams-date" class="text-xs font-bold text-slate-500"></span>
+                    </div>
+                    <div id="today-exams-content" class="p-3 sm:p-4 space-y-2 overflow-auto text-sm" aria-live="polite"></div>
+                </div>
+            </div>
+        </section>
+        </div>
         <aside class="daily-weather-ticker" aria-label="درجات الحرارة اليومية">
             <span class="daily-weather-label">طقس اليوم</span>
             <div class="daily-weather-viewport">
@@ -736,10 +767,12 @@
                 if (!tbody) return;
 
                 const todayKey = getTodayKey();
-                const visibleSchedule = SCHEDULE.filter(row => row.key >= todayKey);
+                const visibleSchedule = SCHEDULE;
 
                 if (!visibleSchedule.some(row => row.key === selectedKey)) {
-                    selectedKey = visibleSchedule[0]?.key || todayKey;
+                    selectedKey = visibleSchedule.find(row => row.key >= todayKey)?.key
+                        || visibleSchedule[visibleSchedule.length - 1]?.key
+                        || todayKey;
                 }
                 const activeRow = visibleSchedule.find(r => r.key === selectedKey) || visibleSchedule[0] || SCHEDULE[0];
 
@@ -817,6 +850,52 @@
                         </tr>
                     `;
                 }).join('');
+            }
+
+            function renderTodayExams() {
+                const content = document.getElementById('today-exams-content');
+                const dateLabel = document.getElementById('today-exams-date');
+                if (!content) return;
+
+                const now = new Date();
+                const todayKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+                if (dateLabel) dateLabel.textContent = todayKey.replace(/-/g, '/');
+
+                if (currentScheduleView === 'diploma') {
+                    const diplomaExam = DIPLOMA_SCHEDULE.find(row => {
+                        if (row.type !== 'exam') return false;
+                        const match = row.date.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+                        return match && `${match[3]}-${match[2].padStart(2, '0')}-${match[1].padStart(2, '0')}` === todayKey;
+                    });
+                    content.innerHTML = diplomaExam
+                        ? diplomaExam.subjects.map(subject => `
+                            <div class="rounded-xl border border-sky-100 bg-sky-50 px-3 py-2">
+                                <div class="font-black text-[#0f2f54]">${subject}</div>
+                                <div class="mt-1 text-xs font-bold text-slate-600">دبلوم التعليم العام · 08:00 ص - 11:00 ص</div>
+                            </div>
+                        `).join('')
+                        : '<p class="rounded-xl bg-slate-50 px-3 py-4 text-center font-bold text-slate-500">لا توجد اختبارات مقررة اليوم.</p>';
+                    return;
+                }
+
+                const todayRow = SCHEDULE.find(row => row.key === todayKey && row.type === 'exam');
+                const gradeExams = todayRow
+                    ? [
+                        ['الصف التاسع', todayRow.grade9],
+                        ['الصف العاشر', todayRow.grade10],
+                        ['الصف الحادي عشر', todayRow.grade11],
+                        ['الصف الثاني عشر', todayRow.grade12],
+                    ].flatMap(([grade, subjects]) => (subjects || []).map(subject => ({ grade, subject })))
+                    : [];
+
+                content.innerHTML = gradeExams.length
+                    ? gradeExams.map(({ grade, subject }) => `
+                        <div class="rounded-xl border border-sky-100 bg-sky-50 px-3 py-2">
+                            <div class="font-black text-[#0f2f54]">${subject.name}</div>
+                            <div class="mt-1 text-xs font-bold text-slate-600">${grade} · ${subject.start} - ${subject.end}</div>
+                        </div>
+                    `).join('')
+                    : '<p class="rounded-xl bg-slate-50 px-3 py-4 text-center font-bold text-slate-500">لا توجد اختبارات مقررة اليوم.</p>';
             }
 
             function renderDailyWeather(entries) {
@@ -903,8 +982,10 @@
             }
 
             const scheduleButtons = document.querySelectorAll('[data-schedule-view]');
+            let currentScheduleView = 'unified';
             function setScheduleView(view) {
                 const isDiploma = view === 'diploma';
+                currentScheduleView = view;
                 const unifiedSchedule = document.getElementById('unified-schedule');
                 const diplomaSchedule = document.getElementById('diploma-schedule');
 
@@ -920,6 +1001,7 @@
                             : 'bg-white text-slate-700 border border-slate-300 hover:bg-slate-50'
                     }`;
                 });
+                renderTodayExams();
             }
 
             scheduleButtons.forEach(button => {
@@ -940,6 +1022,7 @@
             updateCountdownClocks();
             setInterval(updateCountdownClocks, 1000);
             setInterval(renderTable, 60000);
+            setInterval(renderTodayExams, 60000);
         })();
     </script>
 </body>
