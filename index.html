@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>الجدول الموحد لامتحانات الصفوف من التاسع إلى الثاني عشر</title>
+    <title>جداول امتحانات الفصل الدراسي الأول</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,6 +38,9 @@
             filter: saturate(1);
             position: relative;
             z-index: 3;
+        }
+        .schedule-panel[hidden] {
+            display: none;
         }
         .compact-exam {
             padding-block: 0.18rem;
@@ -176,6 +179,44 @@
             .exam-table .exam-entry > span:last-child {
                 align-self: flex-start;
             }
+            .diploma-table thead {
+                display: none;
+            }
+            .diploma-table,
+            .diploma-table tbody {
+                display: block;
+                width: 100%;
+            }
+            .diploma-table tbody tr:not([data-break]) {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                width: 100%;
+            }
+            .diploma-table tbody td {
+                min-width: 0;
+                overflow-wrap: anywhere;
+            }
+            .diploma-table tbody td:first-child {
+                grid-column: 1 / -1;
+            }
+            .diploma-table tbody td:last-child {
+                grid-column: 1 / -1;
+            }
+            .diploma-table tbody td[data-label]::before {
+                content: attr(data-label);
+                display: block;
+                margin-bottom: 0.3rem;
+                color: #334155;
+                font-size: 0.65rem;
+                font-weight: 900;
+            }
+            .diploma-table tbody tr[data-break] {
+                display: block;
+            }
+            .diploma-table tbody tr[data-break] td {
+                display: block;
+                width: 100%;
+            }
         }
         @page {
             size: landscape;
@@ -205,10 +246,10 @@
 
             <div class="flex-1 text-center min-w-[240px]">
                 <h1 class="text-lg sm:text-2xl font-black text-[#0f2f54] leading-tight">
-                    الجدول الموحد لامتحانات الصفوف من التاسع إلى الثاني عشر
+                    جداول امتحانات الفصل الدراسي الأول – الدور الأول
                 </h1>
                 <p class="text-xs sm:text-sm font-bold text-slate-600">
-                    الفصل الدراسي الأول - الدور الأول | العام الدراسي 2026 / 2027 م
+                    الصفوف 9–12 ودبلوم التعليم العام | 1448/1449 هـ - 2026 / 2027 م
                 </p>
                 <div class="mt-1 flex items-center justify-center gap-2 text-[#164273]">
                     <span class="text-amber-500 text-lg sm:text-xl font-black" aria-hidden="true">❦</span>
@@ -243,9 +284,18 @@
         </div>
     </header>
 
-    <!-- المحتوى الرئيسي: الجدول الموحد في صفحة واحدة -->
+    <!-- المحتوى الرئيسي: جداول الامتحانات -->
     <main class="w-full px-2 sm:px-3 py-2 flex-1 min-h-0 flex flex-col">
-        <section class="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden w-full flex-1 min-h-0 flex flex-col">
+        <div class="mb-2 flex flex-wrap items-center gap-2 shrink-0" aria-label="اختيار جدول الامتحانات">
+            <span class="text-xs sm:text-sm font-black text-slate-700">عرض الجدول:</span>
+            <button type="button" data-schedule-view="unified" aria-controls="unified-schedule" aria-pressed="true" class="rounded-xl px-3 py-1.5 text-xs sm:text-sm font-black transition bg-[#0f2f54] text-white shadow-sm">
+                الصفوف 9–12
+            </button>
+            <button type="button" data-schedule-view="diploma" aria-controls="diploma-schedule" aria-pressed="false" class="rounded-xl px-3 py-1.5 text-xs sm:text-sm font-black transition bg-white text-slate-700 border border-slate-300 hover:bg-slate-50">
+                دبلوم التعليم العام
+            </button>
+        </div>
+        <section id="unified-schedule" class="schedule-panel bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden w-full flex-1 min-h-0 flex flex-col" aria-label="جدول امتحانات الصفوف من التاسع إلى الثاني عشر">
             <!-- شريط عنوان اليوم الحالي / المعروض -->
             <div class="px-4 py-2 bg-gradient-to-l from-[#0f2f54] via-[#164273] to-sky-800 text-white flex flex-wrap items-center justify-between gap-2 shrink-0">
                 <div class="flex flex-wrap items-center gap-2">
@@ -274,6 +324,28 @@
                 </table>
             </div>
 
+        </section>
+        <section id="diploma-schedule" class="schedule-panel bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden w-full flex-1 min-h-0 flex flex-col" aria-label="جدول امتحانات دبلوم التعليم العام" hidden>
+            <div class="px-4 py-2 bg-gradient-to-l from-[#0f2f54] via-[#164273] to-sky-800 text-white shrink-0">
+                <h2 class="text-base sm:text-lg font-black">جدول امتحانات دبلوم التعليم العام</h2>
+                <p class="text-xs sm:text-sm font-bold text-sky-100">الفصل الدراسي الأول – الدور الأول | العام الدراسي 2026 / 2027 م</p>
+            </div>
+            <div id="diploma-table-scroll" class="flex-1 overflow-auto min-h-0">
+                <table class="diploma-table w-full table-fixed text-right border-separate border-spacing-0">
+                    <thead>
+                        <tr class="text-white text-xs sm:text-sm">
+                            <th class="py-2 px-2 sm:px-3 font-black bg-[#0f2f54] border-l border-white/15 w-[22%]">اليوم والتاريخ</th>
+                            <th class="py-2 px-2 sm:px-3 font-black bg-sky-700 border-l border-white/15 w-[38%]">المواد</th>
+                            <th class="py-2 px-2 sm:px-3 font-black bg-emerald-700 border-l border-white/15 w-[17%]">زمن الامتحان</th>
+                            <th class="py-2 px-2 sm:px-3 font-black bg-indigo-700 w-[23%]">وقت الإجابة</th>
+                        </tr>
+                    </thead>
+                    <tbody id="diploma-exam-tbody" class="divide-y divide-slate-200 text-xs sm:text-sm"></tbody>
+                </table>
+            </div>
+            <p class="shrink-0 border-t border-slate-200 bg-slate-50 px-3 py-2 text-[11px] sm:text-xs font-bold text-slate-700">
+                يطبق هذا الجدول على المواد المشتركة لطلبة دبلوم التعليم المهني والتقني.
+            </p>
         </section>
         <aside class="daily-weather-ticker" aria-label="درجات الحرارة اليومية">
             <span class="daily-weather-label">طقس اليوم</span>
@@ -421,6 +493,26 @@
                         { name: 'مواد التخصصات الهندسية والصناعية', start: '08:00 ص', end: '10:00 ص', dur: 'ساعتان', cat: 'skills' }
                     ],
                 }
+            ];
+
+            const DIPLOMA_SCHEDULE = [
+                { type: 'exam', day: 'الخميس', date: '31/12/2026 م', subjects: ['الرياضيات الأساسية', 'الرياضيات المتقدمة'] },
+                { type: 'weekend', label: 'الجمعة والسبت (1 - 2 / 1 / 2027 م)' },
+                { type: 'exam', day: 'الأحد', date: '3/1/2027 م', subjects: ['اللغة العربية'] },
+                { type: 'exam', day: 'الاثنين', date: '4/1/2027 م', subjects: ['التاريخ (العالم من حولي)'] },
+                { type: 'gap', label: 'الثلاثاء (5/1/2027 م)' },
+                { type: 'exam', day: 'الأربعاء', date: '6/1/2027 م', subjects: ['الأحياء'] },
+                { type: 'exam', day: 'الخميس', date: '7/1/2027 م', subjects: ['الدراسات الاجتماعية (هذا وطني)'] },
+                { type: 'weekend', label: 'الجمعة والسبت (8 - 9 / 1 / 2027 م)' },
+                { type: 'exam', day: 'الأحد', date: '10/1/2027 م', subjects: ['الفيزياء'] },
+                { type: 'exam', day: 'الاثنين', date: '11/1/2027 م', subjects: ['العلوم البيئية'] },
+                { type: 'exam', day: 'الثلاثاء', date: '12/1/2027 م', subjects: ['اللغة الإنجليزية'] },
+                { type: 'gap', label: 'الأربعاء (13/1/2027 م)' },
+                { type: 'gap', label: 'الخميس (14/1/2027 م)' },
+                { type: 'weekend', label: 'الجمعة والسبت (15 - 16 / 1 / 2027 م)' },
+                { type: 'exam', day: 'الأحد', date: '17/1/2027 م', subjects: ['الكيمياء'] },
+                { type: 'exam', day: 'الاثنين', date: '18/1/2027 م', subjects: ['التربية الإسلامية'] },
+                { type: 'exam', day: 'الثلاثاء', date: '19/1/2027 م', subjects: ['الجغرافيا والتقنيات الحديثة'] },
             ];
 
             const CAT_COLORS = {
@@ -693,6 +785,40 @@
                 }).join('');
             }
 
+            function renderDiplomaTable() {
+                const tbody = document.getElementById('diploma-exam-tbody');
+                if (!tbody) return;
+
+                tbody.innerHTML = DIPLOMA_SCHEDULE.map(row => {
+                    if (row.type !== 'exam') {
+                        const isWeekend = row.type === 'weekend';
+                        return `
+                            <tr data-break="true" class="${isWeekend ? 'bg-amber-50/90' : 'bg-sky-50/80'}">
+                                <td colspan="4" class="px-3 py-2 text-center font-black ${isWeekend ? 'text-amber-900' : 'text-slate-700'}">
+                                    ${row.label}
+                                </td>
+                            </tr>
+                        `;
+                    }
+
+                    return `
+                        <tr class="hover:bg-sky-50/60 transition">
+                            <td data-label="اليوم والتاريخ" class="border-l border-slate-200 px-2 py-1.5 align-middle font-bold text-slate-800">
+                                <div class="font-black text-[#0f2f54]">${row.day}</div>
+                                <div class="text-slate-500 tabular-nums">${row.date}</div>
+                            </td>
+                            <td data-label="المواد" class="border-l border-slate-200 px-2 py-1.5 align-middle">
+                                <div class="divide-y divide-slate-100">
+                                    ${row.subjects.map(subject => `<div class="py-1 font-bold text-slate-800">${subject}</div>`).join('')}
+                                </div>
+                            </td>
+                            <td data-label="زمن الامتحان" class="border-l border-slate-200 px-2 py-1.5 align-middle font-bold">ثلاث ساعات</td>
+                            <td data-label="وقت الإجابة" class="px-2 py-1.5 align-middle font-bold tabular-nums">08:00 ص - 11:00 ص</td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+
             function renderDailyWeather(entries) {
                 const track = document.getElementById('daily-weather-track');
                 if (!track) return;
@@ -776,9 +902,38 @@
                 });
             }
 
+            const scheduleButtons = document.querySelectorAll('[data-schedule-view]');
+            function setScheduleView(view) {
+                const isDiploma = view === 'diploma';
+                const unifiedSchedule = document.getElementById('unified-schedule');
+                const diplomaSchedule = document.getElementById('diploma-schedule');
+
+                if (unifiedSchedule) unifiedSchedule.hidden = isDiploma;
+                if (diplomaSchedule) diplomaSchedule.hidden = !isDiploma;
+
+                scheduleButtons.forEach(button => {
+                    const isActive = button.dataset.scheduleView === view;
+                    button.setAttribute('aria-pressed', String(isActive));
+                    button.className = `rounded-xl px-3 py-1.5 text-xs sm:text-sm font-black transition ${
+                        isActive
+                            ? 'bg-[#0f2f54] text-white shadow-sm'
+                            : 'bg-white text-slate-700 border border-slate-300 hover:bg-slate-50'
+                    }`;
+                });
+            }
+
+            scheduleButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const view = button.dataset.scheduleView;
+                    if (view === 'unified' || view === 'diploma') setScheduleView(view);
+                });
+            });
+
             // تشغيل الساعة الرقمية والجدول
             updateDigitalClock();
             setInterval(updateDigitalClock, 1000);
+            renderDiplomaTable();
+            setScheduleView('unified');
             renderTable();
             updateDailyWeather();
             setInterval(updateDailyWeather, 30 * 60 * 1000);
