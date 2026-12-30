@@ -804,7 +804,15 @@
                 if (!tbody) return;
 
                 const todayKey = getTodayKey();
-                const visibleSchedule = SCHEDULE;
+                const visibleSchedule = SCHEDULE.filter(row => row.key >= todayKey);
+
+                if (!visibleSchedule.length) {
+                    if (titleEl) titleEl.textContent = 'لا توجد اختبارات قادمة';
+                    if (todayBadge) todayBadge.classList.add('hidden');
+                    if (selectedBadge) selectedBadge.classList.add('hidden');
+                    tbody.innerHTML = '<tr><td colspan="2" class="px-3 py-6 text-center font-bold text-slate-500">لا توجد اختبارات قادمة.</td></tr>';
+                    return;
+                }
 
                 if (!visibleSchedule.some(row => row.key === selectedKey)) {
                     selectedKey = visibleSchedule.find(row => row.key >= todayKey)?.key
