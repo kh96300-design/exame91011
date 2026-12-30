@@ -207,7 +207,7 @@
             }
             .exam-table tbody tr {
                 display: grid;
-                grid-template-columns: repeat(2, minmax(0, 1fr));
+                grid-template-columns: minmax(0, 1fr);
                 width: 100%;
             }
             .exam-table tbody td {
@@ -302,7 +302,7 @@
                     جداول امتحانات الفصل الدراسي الأول – الدور الأول
                 </h1>
                 <p class="text-xs sm:text-sm font-bold text-slate-600">
-                    الصفوف 9–12 ودبلوم التعليم العام | 1448/1449 هـ - 2026 / 2027 م
+                    الصف الثاني عشر ودبلوم التعليم العام | 1448/1449 هـ - 2026 / 2027 م
                 </p>
                 <div class="mt-1 flex items-center justify-center gap-2 text-[#164273]">
                     <span class="text-amber-500 text-lg sm:text-xl font-black" aria-hidden="true">❦</span>
@@ -341,13 +341,13 @@
         <div class="mb-2 flex flex-wrap items-center gap-2 shrink-0" aria-label="اختيار جدول الامتحانات">
             <span class="text-xs sm:text-sm font-black text-slate-700">عرض الجدول:</span>
             <button type="button" data-schedule-view="unified" aria-controls="unified-schedule" aria-pressed="true" class="rounded-xl px-3 py-1.5 text-xs sm:text-sm font-black transition bg-[#0f2f54] text-white shadow-sm">
-                الصفوف 9–12
+                الصف الثاني عشر
             </button>
             <button type="button" data-schedule-view="diploma" aria-controls="diploma-schedule" aria-pressed="false" class="rounded-xl px-3 py-1.5 text-xs sm:text-sm font-black transition bg-white text-slate-700 border border-slate-300 hover:bg-slate-50">
                 دبلوم التعليم العام
             </button>
         </div>
-        <section id="unified-schedule" class="schedule-panel bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden w-full flex-1 min-h-0 flex flex-col" aria-label="جدول امتحانات الصفوف من التاسع إلى الثاني عشر">
+        <section id="unified-schedule" class="schedule-panel bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden w-full flex-1 min-h-0 flex flex-col" aria-label="جدول امتحانات الصف الثاني عشر">
             <!-- شريط عنوان اليوم الحالي / المعروض -->
             <div class="px-4 py-2 bg-gradient-to-l from-[#0f2f54] via-[#164273] to-sky-800 text-white flex flex-wrap items-center justify-between gap-2 shrink-0">
                 <div class="flex flex-wrap items-center gap-2">
@@ -365,11 +365,8 @@
                 <table class="exam-table w-full table-fixed text-center border-separate border-spacing-0 min-w-0">
                     <thead>
                         <tr class="text-white text-sm sm:text-base">
-                            <th class="py-2 px-2 sm:px-3 font-black bg-[#0f2f54] border-l border-white/15 w-[18%]">اليوم والتاريخ</th>
-                            <th class="py-2 px-2 sm:px-3 font-black bg-sky-700 border-l border-white/15 w-[20.5%]">الصف التاسع</th>
-                            <th class="py-2 px-2 sm:px-3 font-black bg-emerald-700 border-l border-white/15 w-[20.5%]">الصف العاشر</th>
-                            <th class="py-2 px-2 sm:px-3 font-black bg-indigo-700 border-l border-white/15 w-[20.5%]">الصف الحادي عشر</th>
-                            <th class="py-2 px-2 sm:px-3 font-black bg-purple-700 w-[20.5%]">الصف الثاني عشر</th>
+                            <th class="py-2 px-2 sm:px-3 font-black bg-[#0f2f54] border-l border-white/15 w-[25%]">اليوم والتاريخ</th>
+                            <th class="py-2 px-2 sm:px-3 font-black bg-purple-700 w-[75%]">الصف الثاني عشر</th>
                         </tr>
                     </thead>
                     <tbody id="exam-tbody" class="divide-y divide-slate-200 text-xs sm:text-sm"></tbody>
@@ -831,7 +828,7 @@
                     if (row.type === 'weekend') {
                         return `
                             <tr data-key="${row.key}" class="bg-amber-50/90 hover:bg-amber-100/80 cursor-pointer transition ${isToday ? 'today-highlight' : 'other-day-row'} ${isActive && !isToday ? 'selected-highlight' : ''}">
-                                <td colspan="5" class="${isActive ? 'selected-exam px-3 text-base sm:text-lg' : 'compact-exam px-2 text-[11px] sm:text-xs'} text-center font-black text-amber-900">
+                                <td colspan="2" class="${isActive ? 'selected-exam px-3 text-base sm:text-lg' : 'compact-exam px-2 text-[11px] sm:text-xs'} text-center font-black text-amber-900">
                                     ${row.label}
                                     ${isToday ? '<span class="mr-2 px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[11px] sm:text-xs">اليوم</span>' : ''}
                                 </td>
@@ -852,9 +849,6 @@
                                 <div class="${dateTextCls} tabular-nums">${row.date}</div>
                                 ${isToday ? '<span class="inline-block mt-1 px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[11px] font-black shadow-sm">اليوم</span>' : ''}
                             </td>
-                            <td data-grade="الصف التاسع" class="${padCls} border-l border-slate-200 align-middle">${renderCell(row.key, row.grade9, activeCellFlag)}</td>
-                            <td data-grade="الصف العاشر" class="${padCls} border-l border-slate-200 align-middle">${renderCell(row.key, row.grade10, activeCellFlag)}</td>
-                            <td data-grade="الصف الحادي عشر" class="${padCls} border-l border-slate-200 align-middle">${renderCell(row.key, row.grade11, activeCellFlag)}</td>
                             <td data-grade="الصف الثاني عشر" class="${padCls} align-middle">${renderCell(row.key, row.grade12, activeCellFlag)}</td>
                         </tr>
                     `;
@@ -941,12 +935,7 @@
 
                 const todayRow = SCHEDULE.find(row => row.key === todayKey && row.type === 'exam');
                 const gradeExams = todayRow
-                    ? [
-                        ['الصف التاسع', todayRow.grade9],
-                        ['الصف العاشر', todayRow.grade10],
-                        ['الصف الحادي عشر', todayRow.grade11],
-                        ['الصف الثاني عشر', todayRow.grade12],
-                    ].flatMap(([grade, subjects]) => (subjects || []).map(subject => ({ grade, subject })))
+                    ? (todayRow.grade12 || []).map(subject => ({ grade: 'الصف الثاني عشر', subject }))
                     : [];
 
                 content.innerHTML = gradeExams.length
