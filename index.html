@@ -344,7 +344,7 @@
                 دبلوم التعليم العام
             </button>
         </div>
-        <section id="unified-schedule" class="schedule-panel bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden w-full flex-1 min-h-0 flex flex-col" aria-label="جدول امتحانات الصف الثاني عشر">
+        <section id="unified-schedule" class="schedule-panel bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden w-full flex-1 min-h-0 flex flex-col" aria-label="جدول الامتحانات">
             <!-- شريط عنوان اليوم الحالي / المعروض -->
             <div class="px-4 py-2 bg-gradient-to-l from-[#0f2f54] via-[#164273] to-sky-800 text-white flex flex-wrap items-center justify-between gap-2 shrink-0">
                 <div class="flex flex-wrap items-center gap-2">
@@ -362,8 +362,7 @@
                 <table class="exam-table w-full table-fixed text-center border-separate border-spacing-0 min-w-0">
                     <thead>
                         <tr class="text-white text-sm sm:text-base">
-                            <th class="py-2 px-2 sm:px-3 font-black bg-[#0f2f54] border-l border-white/15 w-[25%]">اليوم والتاريخ</th>
-                            <th class="py-2 px-2 sm:px-3 font-black bg-purple-700 w-[75%]">الصف الثاني عشر</th>
+                            <th class="py-2 px-2 sm:px-3 font-black bg-[#0f2f54] border-l border-white/15 w-full">اليوم والتاريخ</th>
                         </tr>
                     </thead>
                     <tbody id="exam-tbody" class="divide-y divide-slate-200 text-xs sm:text-sm"></tbody>
@@ -810,7 +809,7 @@
                     if (titleEl) titleEl.textContent = 'لا توجد اختبارات قادمة';
                     if (todayBadge) todayBadge.classList.add('hidden');
                     if (selectedBadge) selectedBadge.classList.add('hidden');
-                    tbody.innerHTML = '<tr><td colspan="2" class="px-3 py-6 text-center font-bold text-slate-500">لا توجد اختبارات قادمة.</td></tr>';
+                    tbody.innerHTML = '<tr><td colspan="1" class="px-3 py-6 text-center font-bold text-slate-500">لا توجد اختبارات قادمة.</td></tr>';
                     return;
                 }
 
@@ -833,7 +832,7 @@
                     if (row.type === 'weekend') {
                         return `
                             <tr data-key="${row.key}" class="bg-amber-50/90 hover:bg-amber-100/80 cursor-pointer transition ${isToday ? 'today-highlight' : 'other-day-row'} ${isActive && !isToday ? 'selected-highlight' : ''}">
-                                <td colspan="2" class="${isActive ? 'selected-exam px-3 text-base sm:text-lg' : 'compact-exam px-2 text-[11px] sm:text-xs'} text-center font-black text-amber-900">
+                                <td colspan="1" class="${isActive ? 'selected-exam px-3 text-base sm:text-lg' : 'compact-exam px-2 text-[11px] sm:text-xs'} text-center font-black text-amber-900">
                                     ${row.label}
                                     ${isToday ? '<span class="mr-2 px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[11px] sm:text-xs">اليوم</span>' : ''}
                                 </td>
@@ -854,7 +853,6 @@
                                 <div class="${dateTextCls} tabular-nums">${row.date}</div>
                                 ${isToday ? '<span class="inline-block mt-1 px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[11px] font-black shadow-sm">اليوم</span>' : ''}
                             </td>
-                            <td data-grade="الصف الثاني عشر" class="${padCls} align-middle">${renderCell(row.key, row.grade12, activeCellFlag)}</td>
                         </tr>
                     `;
                 }).join('');
