@@ -84,6 +84,11 @@
         tbody tr.selected-highlight td {
             border-color: rgba(129, 140, 248, 0.55);
         }
+        #unified-schedule .exam-table thead th {
+            position: sticky;
+            top: 0;
+            z-index: 1;
+        }
         @keyframes blink-colon {
             0%, 100% { opacity: 1; }
             50% { opacity: 0.25; }
@@ -748,6 +753,7 @@
             }
 
             let selectedKey = resolveKey(getTodayKey());
+            let shouldRevealToday = true;
 
             function renderCell(rowKey, list, isToday) {
                 if (!list || !list.length) {
@@ -853,6 +859,18 @@
                         </tr>
                     `;
                 }).join('');
+
+                if (shouldRevealToday) {
+                    shouldRevealToday = false;
+                    const todayRow = [...tbody.rows].find(row => row.dataset.key === todayKey);
+                    const scrollContainer = tbody.closest('.overflow-auto');
+                    const headerHeight = todayRow?.closest('table')?.tHead?.getBoundingClientRect().height || 0;
+                    if (todayRow && scrollContainer) {
+                        scrollContainer.scrollTop += todayRow.getBoundingClientRect().top
+                            - scrollContainer.getBoundingClientRect().top
+                            - headerHeight;
+                    }
+                }
             }
 
             function renderDiplomaTable() {
