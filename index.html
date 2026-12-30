@@ -58,6 +58,20 @@
                 min-height: 55vh;
             }
         }
+        @media (min-width: 1024px) {
+            .dashboard-grid {
+                direction: ltr;
+                grid-template-areas: "today schedule";
+            }
+            .schedule-column {
+                grid-area: schedule;
+                direction: rtl;
+            }
+            #today-dashboard {
+                grid-area: today;
+                direction: rtl;
+            }
+        }
         .compact-exam {
             padding-block: 0.18rem;
         }
