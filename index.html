@@ -340,9 +340,6 @@
         <div class="schedule-column min-w-0 min-h-0 flex flex-col">
         <div class="mb-2 flex flex-wrap items-center gap-2 shrink-0" aria-label="اختيار جدول الامتحانات">
             <span class="text-xs sm:text-sm font-black text-slate-700">عرض الجدول:</span>
-            <button type="button" data-schedule-view="unified" aria-controls="unified-schedule" aria-pressed="true" class="rounded-xl px-3 py-1.5 text-xs sm:text-sm font-black transition bg-[#0f2f54] text-white shadow-sm">
-                الصف الثاني عشر
-            </button>
             <button type="button" data-schedule-view="diploma" aria-controls="diploma-schedule" aria-pressed="false" class="rounded-xl px-3 py-1.5 text-xs sm:text-sm font-black transition bg-white text-slate-700 border border-slate-300 hover:bg-slate-50">
                 دبلوم التعليم العام
             </button>
@@ -1068,7 +1065,9 @@
             scheduleButtons.forEach(button => {
                 button.addEventListener('click', () => {
                     const view = button.dataset.scheduleView;
-                    if (view === 'unified' || view === 'diploma') setScheduleView(view);
+                    if (view === 'unified' || view === 'diploma') {
+                        setScheduleView(view === currentScheduleView ? 'unified' : view);
+                    }
                 });
             });
 
