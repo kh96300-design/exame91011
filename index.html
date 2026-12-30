@@ -84,11 +84,6 @@
         tbody tr.selected-highlight td {
             border-color: rgba(129, 140, 248, 0.55);
         }
-        #unified-schedule .exam-table thead th {
-            position: sticky;
-            top: 0;
-            z-index: 1;
-        }
         @keyframes blink-colon {
             0%, 100% { opacity: 1; }
             50% { opacity: 0.25; }
@@ -302,7 +297,7 @@
                     جداول امتحانات الفصل الدراسي الأول – الدور الأول
                 </h1>
                 <p class="text-xs sm:text-sm font-bold text-slate-600">
-                    الصف الثاني عشر ودبلوم التعليم العام | 1448/1449 هـ - 2026 / 2027 م
+                    دبلوم التعليم العام | 1448/1449 هـ - 2026 / 2027 م
                 </p>
                 <div class="mt-1 flex items-center justify-center gap-2 text-[#164273]">
                     <span class="text-amber-500 text-lg sm:text-xl font-black" aria-hidden="true">❦</span>
@@ -338,36 +333,7 @@
     <main class="w-full px-2 sm:px-3 py-2 flex-1 min-h-0 flex flex-col">
         <div class="dashboard-grid grid grid-cols-1 lg:grid-cols-2 gap-3 flex-1 min-h-0">
         <div class="schedule-column min-w-0 min-h-0 flex flex-col">
-        <section id="unified-schedule" class="schedule-panel bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden w-full flex-1 min-h-0 flex flex-col" aria-label="جدول الامتحانات">
-            <!-- شريط عنوان اليوم الحالي / المعروض -->
-            <div class="px-4 py-2 bg-gradient-to-l from-[#0f2f54] via-[#164273] to-sky-800 text-white flex flex-wrap items-center justify-between gap-2 shrink-0">
-                <div class="flex flex-wrap items-center gap-2">
-                    <h2 id="active-day-title" class="text-base sm:text-lg font-black">—</h2>
-                    <span id="active-day-badge" class="hidden px-2.5 py-0.5 rounded-full bg-emerald-400 text-slate-950 text-[11px] sm:text-xs font-black">اليوم</span>
-                    <span id="selected-day-badge" class="hidden px-2.5 py-0.5 rounded-full bg-indigo-400 text-slate-950 text-[11px] sm:text-xs font-black">معروض</span>
-                </div>
-                <div id="live-status-info" class="text-xs sm:text-sm font-bold text-sky-100">
-                    الخروج المسموح: بعد مرور ثلاثة أرباع الوقت (75% من المدة)
-                </div>
-            </div>
-
-            <!-- الجدول -->
-            <div class="flex-1 overflow-auto min-h-0">
-                <table class="exam-table w-full table-fixed text-center border-separate border-spacing-0 min-w-[760px]">
-                    <thead>
-                        <tr class="text-white text-sm sm:text-base">
-                            <th class="py-2 px-2 sm:px-3 font-black bg-[#0f2f54] border-l border-white/15 w-[16%]">اليوم والتاريخ</th>
-                            <th class="py-2 px-2 sm:px-3 font-black bg-sky-800 border-l border-white/15 w-[28%]">الصف التاسع</th>
-                            <th class="py-2 px-2 sm:px-3 font-black bg-indigo-700 border-l border-white/15 w-[28%]">الصف العاشر</th>
-                            <th class="py-2 px-2 sm:px-3 font-black bg-emerald-700 w-[28%]">الصف الحادي عشر</th>
-                        </tr>
-                    </thead>
-                    <tbody id="exam-tbody" class="divide-y divide-slate-200 text-xs sm:text-sm"></tbody>
-                </table>
-            </div>
-
-        </section>
-        <section id="diploma-schedule" class="schedule-panel bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden w-full flex-1 min-h-0 flex flex-col" aria-label="جدول امتحانات دبلوم التعليم العام" hidden>
+        <section id="diploma-schedule" class="schedule-panel bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden w-full flex-1 min-h-0 flex flex-col" aria-label="جدول امتحانات دبلوم التعليم العام">
             <div class="px-4 py-2 bg-gradient-to-l from-[#0f2f54] via-[#164273] to-sky-800 text-white shrink-0">
                 <h2 class="text-base sm:text-lg font-black">جدول امتحانات دبلوم التعليم العام</h2>
                 <p class="text-xs sm:text-sm font-bold text-sky-100">الفصل الدراسي الأول – الدور الأول | العام الدراسي 2026 / 2027 م</p>
@@ -1085,8 +1051,7 @@
             updateDigitalClock();
             setInterval(updateDigitalClock, 1000);
             renderDiplomaTable();
-            setScheduleView('unified');
-            renderTable();
+            setScheduleView('diploma');
             updateDailyWeather();
             setInterval(updateDailyWeather, 30 * 60 * 1000);
             updateCountdownClocks();
