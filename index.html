@@ -120,6 +120,17 @@
             background: linear-gradient(110deg, #0f2f54, #0369a1 55%, #059669);
             box-shadow: 0 4px 12px rgba(15, 47, 84, 0.18);
         }
+        .dashboard-footer {
+            direction: ltr;
+        }
+        .dashboard-footer .daily-weather-ticker {
+            flex: 1 1 auto;
+            min-width: 0;
+        }
+        .dashboard-credit {
+            direction: rtl;
+            white-space: nowrap;
+        }
         .daily-weather-label {
             flex: none;
             white-space: nowrap;
@@ -162,6 +173,13 @@
             font-weight: 700;
         }
         @media (max-width: 640px) {
+            .dashboard-footer {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .dashboard-credit {
+                align-self: flex-start;
+            }
             .daily-weather-ticker {
                 flex-wrap: wrap;
                 gap: 0.35rem 0.6rem;
@@ -392,6 +410,10 @@
             </div>
         </section>
         </div>
+        <footer class="dashboard-footer mt-2 flex flex-wrap items-center gap-2 shrink-0">
+        <p class="dashboard-credit text-xs sm:text-sm font-bold text-slate-600">
+            قدمه لكم / خالد المياحي <span class="text-[#0f2f54]">( منسق شؤون مدرسية )</span>
+        </p>
         <aside class="daily-weather-ticker" aria-label="درجات الحرارة اليومية">
             <span class="daily-weather-label">طقس اليوم</span>
             <div class="daily-weather-viewport">
@@ -400,6 +422,7 @@
             <a class="daily-weather-source" href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">المصدر: Open-Meteo</a>
             <span id="daily-weather-status" class="sr-only" aria-live="polite"></span>
         </aside>
+        </footer>
     </main>
 
     <script>
